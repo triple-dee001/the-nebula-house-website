@@ -2123,3 +2123,302 @@ body[data-cr-theme="cream"] .cr-reading-panel {
     gap: var(--cr-space-4, 1rem);
   }
 }
+
+/* ==========================================================================
+   CHAPTER ROOM REVAMP: GLASSMORPHISM, 3D BOOK-FLIP & SPACIOUS EDITORIAL RHYTHM
+   Palette: Black, White & Cream | Generous Whitespace | Quiet Ambient Motion
+   ========================================================================== */
+
+/* 1. Glassmorphic Header & Sub-navigation */
+.cr-header-stack {
+  background: rgba(6, 6, 8, 0.72);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cr-subnav {
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body[data-cr-theme="cream"] .cr-header-stack {
+  background: rgba(240, 235, 224, 0.85);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+}
+
+body[data-cr-theme="cream"] .cr-subnav {
+  background: rgba(26, 26, 26, 0.02);
+  border-top: 1px solid rgba(26, 26, 26, 0.08);
+}
+
+/* 2. Atmospheric Spacious Hero with Quiet Ambient Starlight */
+.cr-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.5rem, 10vh, 8rem) var(--cr-space-6, 1.5rem) clamp(3.5rem, 8vh, 6rem);
+  border-bottom: 1px solid var(--cr-border-subtle);
+}
+
+.cr-hero::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 35%, rgba(255, 255, 255, 0.085) 0%, transparent 70%),
+    radial-gradient(circle at 18% 72%, rgba(240, 235, 224, 0.045) 0%, transparent 48%),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.04) 0%, transparent 45%);
+  pointer-events: none;
+  animation: crNebulaDrift 18s ease-in-out infinite alternate;
+}
+
+.cr-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 24%, rgba(255, 255, 255, 0.45) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 68%, rgba(255, 255, 255, 0.35) 0, transparent 100%),
+    radial-gradient(1px 1px at 47% 18%, rgba(255, 255, 255, 0.4) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 66% 52%, rgba(255, 255, 255, 0.3) 0, transparent 100%),
+    radial-gradient(1px 1px at 84% 31%, rgba(255, 255, 255, 0.45) 0, transparent 100%),
+    radial-gradient(1px 1px at 91% 78%, rgba(255, 255, 255, 0.3) 0, transparent 100%);
+  pointer-events: none;
+  opacity: 0.7;
+  animation: crStarFloat 24s linear infinite;
+}
+
+body[data-cr-theme="cream"] .cr-hero::before {
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 35%, rgba(26, 26, 26, 0.05) 0%, transparent 70%),
+    radial-gradient(circle at 20% 75%, rgba(26, 26, 26, 0.03) 0%, transparent 45%);
+}
+
+body[data-cr-theme="cream"] .cr-hero::after {
+  opacity: 0.15;
+  filter: invert(1);
+}
+
+.cr-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+@keyframes crNebulaDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+  100% { transform: translate3d(-1.5%, 1.5%, 0) scale(1.06); opacity: 1; }
+}
+
+@keyframes crStarFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* 3. Generous Section Rhythm & Uncluttered Spacing */
+.cr-section {
+  padding: clamp(3.5rem, 7vh, 5.5rem) 0;
+}
+
+.cr-section-header {
+  margin-bottom: var(--cr-space-8, 2rem);
+}
+
+.cr-book-grid {
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+/* 4. Frosted Glass Surfaces Across Cards & Panels */
+.cr-discovery-prompts,
+.cr-botm-card,
+.cr-book-card,
+.cr-philosophy-col,
+.cr-reader-card,
+.cr-comment,
+.cr-reading-panel,
+.cr-chapter-aside {
+  background: rgba(255, 255, 255, 0.028);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body[data-cr-theme="cream"] .cr-discovery-prompts,
+body[data-cr-theme="cream"] .cr-botm-card,
+body[data-cr-theme="cream"] .cr-book-card,
+body[data-cr-theme="cream"] .cr-philosophy-col,
+body[data-cr-theme="cream"] .cr-reader-card,
+body[data-cr-theme="cream"] .cr-comment,
+body[data-cr-theme="cream"] .cr-reading-panel,
+body[data-cr-theme="cream"] .cr-chapter-aside {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  box-shadow: 0 12px 32px rgba(26, 26, 26, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.cr-discovery-prompts {
+  padding: clamp(1.5rem, 3vw, 2.25rem) !important;
+  margin: var(--cr-space-8, 2rem) 0 !important;
+}
+
+.cr-botm-card {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.cr-botm-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* 5. 3D Book Cards & Tactile Page-Flip Hover Effect */
+.cr-book-card {
+  border-radius: var(--cr-radius-sm, 2px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.45s ease, background 0.35s ease;
+  perspective: 1000px;
+}
+
+.cr-book-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.72), 0 0 28px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+body[data-cr-theme="cream"] .cr-book-card:hover {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(26, 26, 26, 0.28);
+  box-shadow: 0 22px 44px rgba(26, 26, 26, 0.14);
+}
+
+.cr-book-card__cover-wrap {
+  padding: 1.5rem 1.75rem 1.25rem;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.35) 100%);
+  perspective: 1100px;
+  overflow: visible;
+}
+
+body[data-cr-theme="cream"] .cr-book-card__cover-wrap {
+  background: radial-gradient(circle at 50% 45%, rgba(26, 26, 26, 0.03) 0%, rgba(26, 26, 26, 0.08) 100%);
+}
+
+/* 3D Book Volume + Spine + Page Edges */
+.cr-book-cover,
+.cr-cover-wrap,
+.cr-cover-fallback,
+.cr-book-card__img {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  box-shadow:
+    -4px 6px 16px rgba(0, 0, 0, 0.55),
+    3px 0 0 rgba(240, 235, 224, 0.85),
+    5px 2px 0 rgba(200, 195, 184, 0.65),
+    7px 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.cr-book-cover::before,
+.cr-cover-wrap::before,
+.cr-cover-fallback::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(255, 255, 255, 0.16) 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Flipping Page Peek on Hover */
+.cr-book-card:hover .cr-book-cover,
+.cr-book-card:hover .cr-cover-wrap,
+.cr-book-card:hover .cr-cover-fallback,
+.cr-book-card:hover .cr-book-card__img,
+.cr-botm-card:hover .cr-book-cover,
+.cr-botm-card:hover .cr-cover-wrap,
+.cr-botm-card:hover .cr-cover-fallback {
+  transform: perspective(900px) rotateY(-14deg) rotateX(2deg) translateY(-3px);
+  box-shadow:
+    -8px 14px 28px rgba(0, 0, 0, 0.72),
+    5px 0 0 rgba(245, 240, 230, 0.95),
+    9px 1px 0 rgba(215, 210, 198, 0.85),
+    12px 2px 0 rgba(185, 180, 170, 0.7),
+    16px 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.cr-book-card__body {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cr-book-card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cr-border-subtle);
+}
+
+/* 6. Interactive Chips & Buttons */
+.cr-chip {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cr-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--cr-border-strong);
+}
+
+/* 7. Mobile Glass Tab Bar & Responsive Refinements */
+.cr-tabbar {
+  background: rgba(8, 8, 10, 0.82);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body[data-cr-theme="cream"] .cr-tabbar {
+  background: rgba(240, 235, 224, 0.88);
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+}
+
+@media (max-width: 768px) {
+  .cr-hero {
+    padding: 3.5rem 1rem 2.75rem;
+  }
+  .cr-book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 1.15rem;
+  }
+  .cr-book-card__cover-wrap {
+    padding: 1rem 1.15rem 0.85rem;
+  }
+  .cr-book-card__body {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-hero::before,
+  .cr-hero::after {
+    animation: none;
+  }
+  .cr-book-card:hover,
+  .cr-botm-card:hover,
+  .cr-book-card:hover .cr-book-cover,
+  .cr-book-card:hover .cr-book-card__img,
+  .cr-botm-card:hover .cr-book-cover,
+  .cr-chip:hover {
+    transform: none;
+  }
+}
