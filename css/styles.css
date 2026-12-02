@@ -3081,3 +3081,158 @@ input, textarea {
     transform: none;
   }
 }
+
+
+/* ============================================
+   NEAT GLASSMORPHISM, TEXT OPACITY & SMOOTH MOTION
+   (Inspired by Quax & Abidec — Strictly Black, White & Cream)
+   ============================================ */
+:root {
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.54);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(255, 255, 255, 0.34);
+}
+
+@keyframes nhFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nhFloatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.hero__tagline { animation: nhFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero__title { animation: nhFadeUp 0.85s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero__subtitle { animation: nhFadeUp 0.85s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.navbar__dropdown-menu {
+  border-radius: 14px;
+  padding: 0.5rem;
+}
+
+.navbar__dropdown-item {
+  border-radius: 8px;
+  transition: background 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
+}
+
+.room-card {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(2rem, 3.5vw, 2.75rem) clamp(1.5rem, 2.5vw, 2rem);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease, background 0.35s ease;
+}
+
+.room-card__icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto var(--space-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
+}
+
+.room-card:hover .room-card__icon {
+  transform: scale(1.08) translateY(-3px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.room-card__desc {
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.65;
+}
+
+.post-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.featured-book {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.featured-book .book-3d {
+  animation: nhFloatGentle 6s ease-in-out infinite;
+}
+
+.featured-book:hover .book-3d {
+  animation: none;
+  transform: rotateY(-18deg) rotateX(4deg) translateY(-8px);
+}
+
+.btn,
+.coming-soon__submit {
+  border-radius: 9999px;
+  padding: 0.85rem 2rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  left: 140%;
+}
+
+.btn--filled {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.btn--filled:hover {
+  background: #f0ebe0;
+  color: #000000;
+  box-shadow: 0 10px 28px rgba(255, 255, 255, 0.2);
+}
+
+.newsletter__input,
+.coming-soon__input {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.newsletter__input:focus,
+.coming-soon__input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__tagline,
+  .hero__title,
+  .hero__subtitle,
+  .featured-book .book-3d {
+    animation: none;
+  }
+}
