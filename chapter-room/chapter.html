@@ -87,9 +87,13 @@
         <section class="cr-reading-panel" id="reading-panel-slot" aria-label="Reading Text Excerpt">
           <div class="cr-reading-panel__label">
             <span>Book Prose &bull; Reader Slot</span>
-            <button type="button" class="cr-theme-btn" data-cr-theme-toggle style="font-size:0.7rem; padding:0.2rem 0.5rem;">
-              <span>Theme</span>
-            </button>
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+              <button type="button" class="cr-theme-btn" id="font-dec-btn" aria-label="Decrease reading font size" title="Decrease font size" style="font-size:0.7rem; padding:0.2rem 0.5rem;">A&minus;</button>
+              <button type="button" class="cr-theme-btn" id="font-inc-btn" aria-label="Increase reading font size" title="Increase font size" style="font-size:0.7rem; padding:0.2rem 0.5rem;">A+</button>
+              <button type="button" class="cr-theme-btn" data-cr-theme-toggle style="font-size:0.7rem; padding:0.2rem 0.5rem;">
+                <span>Theme</span>
+              </button>
+            </div>
           </div>
           <div class="cr-reading-text" id="ch-panel-text" style="white-space:pre-wrap; margin:0;">
             Loading excerpt...
@@ -137,7 +141,10 @@
 
       <!-- 3. RIGHT COLUMN: QUIET DISCUSSION ASIDE (Section 13, 14, 15, 16) -->
       <aside class="cr-chapter-aside" aria-label="Chapter Discussion">
-        <h3 class="cr-chapter-aside__title">Reader Thoughts</h3>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.25rem;">
+          <h3 class="cr-chapter-aside__title" style="margin:0;">Reader Thoughts</h3>
+          <button type="button" class="cr-chip" id="follow-discussion-btn" style="font-size:0.7rem; padding:0.2rem 0.6rem;" aria-pressed="false">Follow Discussion</button>
+        </div>
         <p style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin-top:0; margin-bottom:var(--cr-space-3, 0.75rem);">
           Thoughts strictly tied to this chapter.
         </p>
@@ -333,8 +340,45 @@
           return;
         }
         commentsEl.innerHTML = comments.map(function (c) {
-          return CRComponents.renderComment(c);
+          return CRComponents.renderComment(Object.assign({}, c, {
+            bookId: book.id,
+            chapterNumber: chapterNum
+          }));
         }).join('');
+
+        // Wire up edit, delete, report
+        commentsEl.querySelectorAll('[data-edit-comment]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cId = btn.getAttribute('data-edit-comment');
+            var existing = comments.find(function (x) { return x.id === cId; });
+            var updated = window.prompt('Edit your reflection:', existing ? existing.text : '');
+            if (updated !== null && updated.trim()) {
+              CRData.editComment(book.id, chapterNum, cId, updated);
+              renderComments();
+            }
+          });
+        });
+
+        commentsEl.querySelectorAll('[data-delete-comment]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cId = btn.getAttribute('data-delete-comment');
+            if (window.confirm('Delete this reflection?')) {
+              CRData.deleteComment(book.id, chapterNum, cId);
+              renderComments();
+            }
+          });
+        });
+
+        commentsEl.querySelectorAll('[data-report-comment]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cId = btn.getAttribute('data-report-comment');
+            var reason = window.prompt('Report category (Harassment, Hate speech, Spam, Spoilers, Inappropriate content, Personal attacks):', 'Spoilers');
+            if (reason && reason.trim()) {
+              CRData.reportComment(book.id, chapterNum, cId, reason.trim(), '');
+              window.alert('Thank you. This thought has been flagged for editorial moderation.');
+            }
+          });
+        });
 
         // Wire up reactions
         commentsEl.querySelectorAll('[data-reaction]').forEach(function (btn) {
@@ -367,6 +411,32 @@
       spoilerCheck.addEventListener('change', function () {
         spoilerSummaryWrap.style.display = spoilerCheck.checked ? 'block' : 'none';
       });
+
+      // Font size controls (Accessibility AA)
+      var fontDecBtn = document.getElementById('font-dec-btn');
+      var fontIncBtn = document.getElementById('font-inc-btn');
+      if (fontDecBtn && window.CRTokens) {
+        fontDecBtn.addEventListener('click', function () { window.CRTokens.applyFontScale(-0.08); });
+      }
+      if (fontIncBtn && window.CRTokens) {
+        fontIncBtn.addEventListener('click', function () { window.CRTokens.applyFontScale(0.08); });
+      }
+
+      // Follow Discussion toggle
+      var followDiscBtn = document.getElementById('follow-discussion-btn');
+      if (followDiscBtn && CRData.isFollowingDiscussion) {
+        function syncFollowBtn() {
+          var following = CRData.isFollowingDiscussion(book.id, chapterNum);
+          followDiscBtn.classList.toggle('is-active', following);
+          followDiscBtn.setAttribute('aria-pressed', following ? 'true' : 'false');
+          followDiscBtn.textContent = following ? 'Following' : 'Follow Discussion';
+        }
+        syncFollowBtn();
+        followDiscBtn.addEventListener('click', function () {
+          CRData.toggleFollowDiscussion(book.id, chapterNum);
+          syncFollowBtn();
+        });
+      }
 
       // Post Comment
       document.getElementById('post-comment-btn').addEventListener('click', function () {

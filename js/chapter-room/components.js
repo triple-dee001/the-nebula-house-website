@@ -363,6 +363,10 @@ window.CRComponents = (function () {
     var spoilerSummary = escapeHTML(opts.spoilerSummary || 'Discusses narrator’s rebellion against 2+2=4 in Section IX');
     var reactions = opts.reactions || {};
     var isNested = !!opts.isNested;
+    var bookId = encodeURIComponent(opts.bookId || 'notes-from-underground');
+    var chapterNum = encodeURIComponent(opts.chapterNumber || 1);
+    var isOwn = opts.author === 'You' || (typeof getStoredUser === 'function' && getStoredUser() && getStoredUser().name === opts.author);
+    var editedTag = opts.edited ? ' <span style="font-size:0.7rem; color:var(--cr-text-muted);">(edited)</span>' : '';
 
     var bodyHtml = isSpoiler
       ? '<div class="cr-spoiler-box" role="region" aria-label="Spoiler protected reader thought">' +
@@ -380,14 +384,18 @@ window.CRComponents = (function () {
         '<div class="cr-comment__author-meta">' +
           '<div class="cr-comment__avatar" aria-hidden="true">' + author.charAt(0) + '</div>' +
           '<span class="cr-comment__name">' + author + '</span>' +
-          '<span class="cr-comment__time">&bull; ' + time + '</span>' +
+          '<span class="cr-comment__time">&bull; ' + time + editedTag + '</span>' +
         '</div>' +
-        '<button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" aria-label="Report thought" style="border:none; padding:0.2rem;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>' +
+        '<div style="display:flex; align-items:center; gap:0.25rem;">' +
+          (isOwn && !isNested ? '<button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" data-edit-comment="' + id + '" aria-label="Edit thought" title="Edit" style="border:none; padding:0.2rem 0.4rem; font-size:0.72rem;">Edit</button>' +
+          '<button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" data-delete-comment="' + id + '" aria-label="Delete thought" title="Delete" style="border:none; padding:0.2rem 0.4rem; font-size:0.72rem; color:#ff6b6b;">Delete</button>' : '') +
+          '<button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" data-report-comment="' + id + '" aria-label="Report thought" title="Report thought" style="border:none; padding:0.2rem;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>' +
+        '</div>' +
       '</div>' +
       '<div class="cr-comment__content">' + bodyHtml + '</div>' +
       '<div class="cr-comment__footer">' +
         renderReactions(reactions) +
-        '<div class="cr-comment__actions"><button type="button" class="cr-link" style="font-size:var(--cr-text-xs); background:none; border:none; cursor:pointer;" onclick="window.location.href=\'thread.html?id=' + id + '\';">Reply in Thread</button></div>' +
+        (!isNested ? '<div class="cr-comment__actions"><button type="button" class="cr-link" style="font-size:var(--cr-text-xs); background:none; border:none; cursor:pointer;" onclick="window.location.href=\'thread.html?id=' + id + '&book=' + bookId + '&chapter=' + chapterNum + '\';">Reply in Thread</button></div>' : '') +
       '</div>' +
     '</article>';
   }

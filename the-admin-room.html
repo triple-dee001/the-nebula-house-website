@@ -603,6 +603,7 @@
                 <label style="display:block; font-size:0.75rem; color:var(--admin-muted); margin-bottom:0.35rem; font-weight:600; text-transform:uppercase;">Genre</label>
                 <select id="cr-b-genre" style="width:100%; background:rgba(255,255,255,0.03); border:1px solid var(--admin-border); border-radius:6px; padding:0.6rem; color:#fff; font-family:inherit;">
                   <option value="Philosophy">Philosophy</option>
+                  <option value="Religion">Religion</option>
                   <option value="Fiction">Fiction</option>
                   <option value="Classics">Classics</option>
                   <option value="Memoir">Memoir</option>
@@ -1554,14 +1555,46 @@
     const author = document.getElementById('cr-b-author').value.trim();
     if (!title || !author) { alert('Title and Author are required'); return; }
 
-    alert('Book "' + title + '" has been saved to the Chapter Room catalog.');
+    if (window.CRData && CRData.saveCustomBook) {
+      CRData.saveCustomBook({
+        title: title,
+        author: author,
+        genre: document.getElementById('cr-b-genre').value,
+        difficulty: document.getElementById('cr-b-diff').value,
+        readingTime: document.getElementById('cr-b-time').value.trim() || '3.5 hrs',
+        cover: document.getElementById('cr-b-cover').value.trim(),
+        description: document.getElementById('cr-b-desc').value.trim(),
+        whyWeAreReading: document.getElementById('cr-b-why').value.trim()
+      });
+    }
+
     document.getElementById('cr-b-title').value = '';
     document.getElementById('cr-b-author').value = '';
+    document.getElementById('cr-b-time').value = '';
+    document.getElementById('cr-b-cover').value = '';
+    document.getElementById('cr-b-desc').value = '';
+    document.getElementById('cr-b-why').value = '';
     toggleCRBookForm();
+    initCRAdmin();
     renderCRBooksTable();
   }
 
   function saveCRBotmConfig() {
+    const bookId = document.getElementById('cr-botm-book-select').value;
+    const monthLabel = document.getElementById('cr-botm-month-label').value.trim();
+    const w1 = document.getElementById('cr-botm-w1').value.trim();
+    const w2 = document.getElementById('cr-botm-w2').value.trim();
+    if (window.CRData && CRData.setBotmOverride && bookId) {
+      CRData.setBotmOverride({
+        bookId: bookId,
+        monthLabel: monthLabel,
+        schedule: [
+          { week: 'Week 1', label: w1 || 'Part I', goal: 'Read and reflect on the opening chapters.' },
+          { week: 'Week 2', label: w2 || 'Part II', goal: 'Complete the reading and join the final discussion.' }
+        ]
+      });
+      renderCRBooksTable();
+    }
     const msg = document.getElementById('cr-botm-msg');
     if (msg) {
       msg.style.display = 'inline';
@@ -1569,20 +1602,27 @@
     }
   }
 
+  function getCombinedCRReports() {
+    const stored = (window.CRData && CRData.getModReports) ? CRData.getModReports() : [];
+    const seen = new Set(stored.map(r => r.id));
+    return stored.concat(crReportsCache.filter(r => !seen.has(r.id)));
+  }
+
   function renderCRReportsTable() {
     const tbody = document.getElementById('cr-reports-table-body');
     const badge = document.getElementById('cr-report-badge');
     if (!tbody) return;
 
-    const pending = crReportsCache.filter(r => r.status === 'PENDING');
+    const allReports = getCombinedCRReports();
+    const pending = allReports.filter(r => r.status === 'PENDING');
     if (badge) badge.textContent = pending.length;
 
-    if (crReportsCache.length === 0) {
+    if (allReports.length === 0) {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--admin-muted);">No reports in moderation queue.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = crReportsCache.map(r => `
+    tbody.innerHTML = allReports.map(r => `
       <tr>
         <td style="max-width:280px; font-size:0.82rem;">"${escapeHtml(r.thoughtText)}"</td>
         <td><strong>${escapeHtml(r.author)}</strong></td>
@@ -1604,27 +1644,22 @@
   }
 
   function handleCRMod(reportId, action) {
-    const rep = crReportsCache.find(r => r.id === reportId);
-    if (!rep) return;
+    const statusMap = {
+      dismiss: 'DISMISSED',
+      hide: 'HIDDEN',
+      delete: 'DELETED',
+      warn: 'WARNED',
+      suspend: 'SUSPENDED',
+      ban: 'BANNED'
+    };
+    const nextStatus = statusMap[action];
+    if (!nextStatus) return;
 
-    if (action === 'dismiss') {
-      rep.status = 'DISMISSED';
-    } else if (action === 'hide') {
-      rep.status = 'HIDDEN';
-      alert('Thought hidden from chapter view.');
-    } else if (action === 'delete') {
-      rep.status = 'DELETED';
-      alert('Thought permanently deleted.');
-    } else if (action === 'warn') {
-      rep.status = 'WARNED';
-      alert('Formal warning sent to ' + rep.author);
-    } else if (action === 'suspend') {
-      rep.status = 'SUSPENDED';
-      alert(rep.author + ' suspended for 7 days.');
-    } else if (action === 'ban') {
-      rep.status = 'BANNED';
-      alert(rep.author + ' permanently banned from Chapter Room.');
+    if (window.CRData && CRData.resolveModReport) {
+      CRData.resolveModReport(reportId, nextStatus);
     }
+    const rep = crReportsCache.find(r => r.id === reportId);
+    if (rep) rep.status = nextStatus;
     renderCRReportsTable();
   }
 </script>

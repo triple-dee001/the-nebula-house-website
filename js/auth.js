@@ -105,6 +105,11 @@ function injectAuthModal() {
         <div style="margin-bottom:1.25rem;">
           <input type="password" id="auth-password" class="nebula-auth-input" placeholder="Password" autocomplete="current-password">
         </div>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+          <label for="auth-website">Leave this field empty</label>
+          <input type="text" id="auth-website" name="website_hp" tabindex="-1" autocomplete="off">
+        </div>
+        <div id="auth-registration-captcha" style="display:none; margin-bottom:1rem;"></div>
 
         <button class="nebula-auth-btn nebula-auth-btn--primary" id="auth-submit">Sign In</button>
 
@@ -179,6 +184,63 @@ function injectAuthModal() {
 
   // ─── Wire up modal events ───
   let isSignUp = false;
+  let signupStartedAt = null;
+  let registrationConfig = null;
+  let turnstileWidgetId = null;
+  let turnstileToken = '';
+  let turnstileScriptPromise = null;
+
+  async function loadTurnstileScript() {
+    if (window.turnstile) return;
+    if (!turnstileScriptPromise) {
+      turnstileScriptPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.onload = resolve;
+        script.onerror = () => {
+          turnstileScriptPromise = null;
+          script.remove();
+          reject(new Error('Could not load the registration security check. Please try again.'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    await turnstileScriptPromise;
+  }
+
+  async function setupRegistrationCaptcha() {
+    const container = document.getElementById('auth-registration-captcha');
+    try {
+      registrationConfig = registrationConfig || await nebulaGetRegistrationConfig();
+      if (!registrationConfig.turnstileRequired) {
+        container.style.display = 'none';
+        return;
+      }
+      if (!registrationConfig.turnstileSiteKey) {
+        throw new Error('The registration security check is not configured. Please try again later.');
+      }
+      await loadTurnstileScript();
+      container.style.display = 'block';
+      if (turnstileWidgetId === null) {
+        turnstileWidgetId = window.turnstile.render(container, {
+          sitekey: registrationConfig.turnstileSiteKey,
+          callback: token => {
+            turnstileToken = token;
+            hideAuthError();
+          },
+          'expired-callback': () => { turnstileToken = ''; },
+          'error-callback': () => { turnstileToken = ''; },
+        });
+      } else {
+        window.turnstile.reset(turnstileWidgetId);
+        turnstileToken = '';
+      }
+    } catch (err) {
+      showAuthError(err.message || 'Could not load the registration security check.');
+    }
+  }
 
   document.getElementById('auth-overlay').onclick = closeAuthModal;
   document.getElementById('auth-close').onclick = closeAuthModal;
@@ -209,6 +271,8 @@ function injectAuthModal() {
   document.getElementById('auth-switch-btn').addEventListener('click', (e) => {
     e.preventDefault();
     isSignUp = !isSignUp;
+    signupStartedAt = isSignUp ? Date.now() : null;
+    turnstileToken = '';
     document.getElementById('auth-title').textContent = isSignUp ? 'Create Account' : 'Welcome Back';
     document.getElementById('auth-sub').textContent = isSignUp ? 'Join The Nebula House community' : 'Sign in to your Nebula House account';
     document.getElementById('auth-submit').textContent = isSignUp ? 'Create Account' : 'Sign In';
@@ -218,6 +282,11 @@ function injectAuthModal() {
     document.getElementById('auth-role-group').style.display = isSignUp ? 'block' : 'none';
     document.getElementById('auth-forgot-link').style.display = isSignUp ? 'none' : 'inline';
     hideAuthError();
+    if (isSignUp) {
+      setupRegistrationCaptcha();
+    } else {
+      document.getElementById('auth-registration-captcha').style.display = 'none';
+    }
   });
 
   // Forgot password
@@ -263,13 +332,17 @@ function injectAuthModal() {
 
     if (!email || !password) return showAuthError('Please fill in all fields');
     if (isSignUp && !name) return showAuthError('Please enter your name');
+    if (isSignUp && registrationConfig?.turnstileRequired && !turnstileToken) {
+      return showAuthError('Please complete the security check before creating an account.');
+    }
 
     btn.disabled = true; btn.textContent = isSignUp ? 'Creating account...' : 'Signing in...';
     hideAuthError();
 
     try {
       if (isSignUp) {
-        await nebulaRegister(name, email, password, isWriter);
+        const websiteHp = document.getElementById('auth-website').value.trim();
+        await nebulaRegister(name, email, password, isWriter, websiteHp, signupStartedAt, turnstileToken);
         const roleMsg = isWriter ? 'Writer' : 'Reader';
         showSuccessView('📬', 'Check Your Email', `We've sent a verification link to ${email}. Once verified, your ${roleMsg} account will be ready!`);
       } else {
@@ -282,6 +355,10 @@ function injectAuthModal() {
       showAuthError(err.message);
     }
 
+    if (isSignUp && registrationConfig?.turnstileRequired && turnstileWidgetId !== null) {
+      window.turnstile.reset(turnstileWidgetId);
+      turnstileToken = '';
+    }
     btn.disabled = false; btn.textContent = isSignUp ? 'Create Account' : 'Sign In';
   });
 

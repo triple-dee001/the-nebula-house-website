@@ -9,7 +9,8 @@ window.CHAPTER_ROOM_CONFIG = {
   enabled: true,
 
   // Backend API URL (defaults to window.API_BASE or relative)
-  apiUrl: (window.API_BASE || '') + '/api/chapter-room',
+  apiBase: (typeof API_BASE !== 'undefined' ? API_BASE : (window.API_BASE || '')) + '/chapter-room',
+  apiUrl: (typeof API_BASE !== 'undefined' ? API_BASE : (window.API_BASE || '')) + '/chapter-room',
 
   // Offline / private preview fallback screen
   takeOffline: function () {

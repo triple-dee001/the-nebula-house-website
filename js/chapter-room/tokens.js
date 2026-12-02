@@ -41,12 +41,26 @@
   }
 
   // 3. Font Scaling Manager (Accessibility AA)
+  function getFontScale() {
+    return parseFloat(localStorage.getItem(FONT_SIZE_STORAGE_KEY) || '1');
+  }
+
   function applyFontScale(scaleDelta) {
-    const currentScale = parseFloat(localStorage.getItem(FONT_SIZE_STORAGE_KEY) || '1');
-    const newScale = Math.min(Math.max(currentScale + scaleDelta, 0.9), 1.3);
+    const currentScale = getFontScale();
+    const newScale = scaleDelta === 0
+      ? 1
+      : Math.min(Math.max(Math.round((currentScale + scaleDelta) * 100) / 100, 0.85), 1.35);
     document.documentElement.style.setProperty('--cr-user-font-scale', newScale);
     localStorage.setItem(FONT_SIZE_STORAGE_KEY, newScale.toString());
+    return newScale;
   }
+
+  window.CRTokens = {
+    applyTheme: applyTheme,
+    toggleTheme: toggleTheme,
+    applyFontScale: applyFontScale,
+    getFontScale: getFontScale
+  };
 
   // 4. Mobile Drawer Manager
   function initMobileMenu() {
@@ -93,6 +107,7 @@
   // Initialize on DOM load
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(getPreferredTheme());
+    applyFontScale(0);
     initMobileMenu();
     initSpoilerReveals();
     initReactions();

@@ -798,22 +798,51 @@ window.CRData = (function () {
   // =========================================================================
   // 7. Core Book & Progression Queries
   // =========================================================================
+  function getCustomBooks() {
+    try {
+      return JSON.parse(localStorage.getItem('cr_custom_books') || '[]');
+    } catch (e) { return []; }
+  }
+
   function getAllBooks() {
-    return BOOKS.slice();
+    var base = BOOKS.slice();
+    var custom = getCustomBooks();
+    custom.forEach(function (cb) {
+      var idx = base.findIndex(function (b) { return b.id === cb.id; });
+      if (idx !== -1) base[idx] = Object.assign({}, base[idx], cb);
+      else base.push(cb);
+    });
+    return base;
   }
 
   function getBookById(id) {
-    for (var i = 0; i < BOOKS.length; i++) {
-      if (BOOKS[i].id === id) return BOOKS[i];
+    var all = getAllBooks();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === id) return all[i];
     }
     return null;
   }
 
   function getBookOfTheMonth() {
-    for (var i = 0; i < BOOKS.length; i++) {
-      if (BOOKS[i].isBotm) return BOOKS[i];
+    var all = getAllBooks();
+    try {
+      var override = JSON.parse(localStorage.getItem('cr_botm_override') || 'null');
+      if (override && override.bookId) {
+        var found = getBookById(override.bookId);
+        if (found) {
+          var copy = Object.assign({}, found, {
+            isBotm: true,
+            botmMonth: override.monthLabel || found.botmMonth
+          });
+          if (override.schedule && override.schedule.length) copy.readingSchedule = override.schedule;
+          return copy;
+        }
+      }
+    } catch (e) {}
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].isBotm) return all[i];
     }
-    return BOOKS[0];
+    return all[0];
   }
 
   function getBooksByGenre(genre) {
@@ -1051,6 +1080,133 @@ window.CRData = (function () {
     return null;
   }
 
+  function editComment(bookId, chapterNum, commentId, newText) {
+    if (!newText || !newText.trim()) return false;
+    var key = bookId + '-' + chapterNum;
+    var commentsMap = getStoredComments();
+    var list = commentsMap[key] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === commentId) {
+        list[i].text = newText.trim();
+        list[i].edited = true;
+        saveStoredComments(commentsMap);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function deleteComment(bookId, chapterNum, commentId) {
+    var key = bookId + '-' + chapterNum;
+    var commentsMap = getStoredComments();
+    var list = commentsMap[key] || [];
+    var next = list.filter(function (c) { return c.id !== commentId; });
+    if (next.length !== list.length) {
+      commentsMap[key] = next;
+      saveStoredComments(commentsMap);
+      return true;
+    }
+    return false;
+  }
+
+  function isFollowingDiscussion(bookId, chapterNum) {
+    try {
+      var list = JSON.parse(localStorage.getItem('cr_followed_discussions') || '[]');
+      return list.indexOf(bookId + '-' + chapterNum) !== -1;
+    } catch (e) { return false; }
+  }
+
+  function toggleFollowDiscussion(bookId, chapterNum) {
+    var key = bookId + '-' + chapterNum;
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('cr_followed_discussions') || '[]'); } catch (e) {}
+    var idx = list.indexOf(key);
+    var following = false;
+    if (idx !== -1) {
+      list.splice(idx, 1);
+    } else {
+      list.push(key);
+      following = true;
+    }
+    try { localStorage.setItem('cr_followed_discussions', JSON.stringify(list)); } catch (e) {}
+    return following;
+  }
+
+  function getModReports() {
+    try {
+      return JSON.parse(localStorage.getItem('cr_mod_reports') || '[]');
+    } catch (e) { return []; }
+  }
+
+  function reportComment(bookId, chapterNum, commentId, category, details) {
+    var reports = getModReports();
+    var content = getChapterContent(bookId, chapterNum);
+    var comment = (content && content.comments || []).find(function (c) { return c.id === commentId; });
+    var book = getBookById(bookId);
+    reports.unshift({
+      id: 'rep-' + Date.now(),
+      commentId: commentId,
+      bookId: bookId,
+      chapterNum: chapterNum,
+      thoughtText: comment ? comment.text : '(Thought #' + commentId + ')',
+      author: comment ? comment.author : 'Reader',
+      chapter: (book ? book.title : bookId) + ' — Ch. ' + chapterNum,
+      category: category || 'Other',
+      details: details || '',
+      status: 'PENDING',
+      createdAt: new Date().toISOString()
+    });
+    try { localStorage.setItem('cr_mod_reports', JSON.stringify(reports)); } catch (e) {}
+    return true;
+  }
+
+  function resolveModReport(reportId, status) {
+    var reports = getModReports();
+    var rep = reports.find(function (r) { return r.id === reportId; });
+    if (!rep) return false;
+    rep.status = status;
+    if (status === 'DELETED' && rep.bookId && rep.chapterNum && rep.commentId) {
+      deleteComment(rep.bookId, rep.chapterNum, rep.commentId);
+    }
+    try { localStorage.setItem('cr_mod_reports', JSON.stringify(reports)); } catch (e) {}
+    return true;
+  }
+
+  function saveCustomBook(bookObj) {
+    if (!bookObj || !bookObj.title || !bookObj.author) return null;
+    var list = getCustomBooks();
+    var id = bookObj.id || bookObj.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var entry = Object.assign({
+      id: id,
+      year: new Date().getFullYear(),
+      genres: [bookObj.genre || 'Philosophy'],
+      themes: ['Meaning'],
+      cover: '',
+      readingTime: bookObj.readingTime || '3.0 hrs',
+      dailyEstimate: 'Approximately 20 minutes/day',
+      chapterCount: parseInt(bookObj.chapterCount, 10) || 5,
+      difficulty: bookObj.difficulty || 'Getting Started',
+      difficultyNote: 'Take your time with this one.',
+      recommendRate: 95,
+      isBotm: false,
+      tagline: bookObj.tagline || bookObj.description || '',
+      description: bookObj.description || '',
+      generalSummary: bookObj.generalSummary || bookObj.description || '',
+      whyWeAreReading: bookObj.whyWeAreReading || 'Curated by The Chapter Room editorial team.',
+      keyThemes: []
+    }, bookObj, { id: id });
+    var idx = list.findIndex(function (b) { return b.id === id; });
+    if (idx !== -1) list[idx] = entry;
+    else list.push(entry);
+    try { localStorage.setItem('cr_custom_books', JSON.stringify(list)); } catch (e) {}
+    return entry;
+  }
+
+  function setBotmOverride(override) {
+    try { localStorage.setItem('cr_botm_override', JSON.stringify(override)); } catch (e) {}
+    return true;
+  }
+
   // =========================================================================
   // 9. Virtual Shelves & Guilt-Free Abandonment (Section 18 & 47)
   // =========================================================================
@@ -1263,6 +1419,15 @@ window.CRData = (function () {
     addComment: addComment,
     addReply: addReply,
     toggleReaction: toggleReaction,
+    editComment: editComment,
+    deleteComment: deleteComment,
+    isFollowingDiscussion: isFollowingDiscussion,
+    toggleFollowDiscussion: toggleFollowDiscussion,
+    reportComment: reportComment,
+    getModReports: getModReports,
+    resolveModReport: resolveModReport,
+    saveCustomBook: saveCustomBook,
+    setBotmOverride: setBotmOverride,
     getShelf: getShelf,
     moveBookOnShelf: moveBookOnShelf,
     abandonBook: abandonBook,
@@ -1288,8 +1453,9 @@ window.CRData = (function () {
     },
 
     getApiBase: function () {
-      if (typeof window !== 'undefined' && window.CHAPTER_ROOM_CONFIG && window.CHAPTER_ROOM_CONFIG.apiBase) {
-        return window.CHAPTER_ROOM_CONFIG.apiBase;
+      if (typeof window !== 'undefined' && window.CHAPTER_ROOM_CONFIG) {
+        if (window.CHAPTER_ROOM_CONFIG.apiBase) return window.CHAPTER_ROOM_CONFIG.apiBase;
+        if (window.CHAPTER_ROOM_CONFIG.apiUrl) return window.CHAPTER_ROOM_CONFIG.apiUrl;
       }
       return '/api/chapter-room';
     },
@@ -1297,7 +1463,7 @@ window.CRData = (function () {
     getAuthHeaders: function () {
       var headers = { 'Content-Type': 'application/json' };
       try {
-        var token = localStorage.getItem('auth_token') || localStorage.getItem('token');
+        var token = localStorage.getItem('nebula_token') || localStorage.getItem('auth_token') || localStorage.getItem('token');
         if (token) headers['Authorization'] = 'Bearer ' + token;
       } catch (e) {}
       return headers;
