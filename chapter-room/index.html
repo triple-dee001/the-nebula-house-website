@@ -12,13 +12,13 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Chapter Room Is Coming Soon | The Nebula House</title>
-  <meta name="description" content="The Chapter Room is coming soon. A thoughtful space for enduring books, unhurried reading, and meaningful conversation is on its way.">
+  <title>The Chapter Room | The Nebula House</title>
+  <meta name="description" content="The Chapter Room is coming soon. A place to discover books, read together, and make reading part of your life.">
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/css/styles.css?v=20260819">
 </head>
 <body>
-  <nav class="navbar" id="navbar">
+  <nav class="navbar scrolled" id="navbar">
     <div class="navbar__inner">
       <div class="navbar__logo">
         <a href="/"><img src="/assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img"></a>
@@ -34,7 +34,7 @@
             </svg>
           </span>
           <div class="navbar__dropdown-menu">
-            <a href="/chapter-room" class="navbar__dropdown-item" aria-current="page">The Chapter Room · Coming Soon</a>
+            <a href="/chapter-room" class="navbar__dropdown-item" aria-current="page">The Chapter Room</a>
             <a href="/the-writers-room" class="navbar__dropdown-item">The Writer's Room</a>
             <a href="/the-publishing-room" class="navbar__dropdown-item">The Publishing Room</a>
             <a href="/the-opinion-yard" class="navbar__dropdown-item">The Opinion Yard</a>
@@ -42,6 +42,12 @@
           </div>
         </div>
       </div>
+      <a href="#" class="navbar__account" id="nav-account-icon" title="Account" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
       <button
         type="button"
         class="navbar__toggle"
@@ -61,7 +67,7 @@
     <a href="/" class="mobile-menu__link">Home</a>
     <a href="/about.html" class="mobile-menu__link">About</a>
     <div class="mobile-menu__divider"></div>
-    <a href="/chapter-room" class="mobile-menu__link" aria-current="page">The Chapter Room · Coming Soon</a>
+    <a href="/chapter-room" class="mobile-menu__link" aria-current="page">The Chapter Room</a>
     <a href="/the-writers-room" class="mobile-menu__link">The Writer's Room</a>
     <a href="/the-publishing-room" class="mobile-menu__link">The Publishing Room</a>
     <a href="/the-opinion-yard" class="mobile-menu__link">The Opinion Yard</a>
@@ -69,21 +75,27 @@
   </div>
 
   <main id="main-content">
-    <section class="coming-soon" aria-labelledby="coming-soon-title">
+    <section class="coming-soon" aria-label="The Chapter Room coming soon">
       <canvas class="coming-soon__canvas" aria-hidden="true"></canvas>
-      <div class="coming-soon__content container">
-        <p class="coming-soon__label">The Chapter Room · Coming Soon</p>
-        <h1 class="coming-soon__title" id="coming-soon-title">Read. Think. Discuss.</h1>
-        <p class="coming-soon__subtitle">
-          We’re preparing a thoughtful space for enduring books, unhurried reading, and meaningful conversation.
-          The Chapter Room will be opening its doors soon.
-        </p>
-        <a href="/" class="coming-soon__submit" style="display:inline-block; text-decoration:none;">Return to The Nebula House &rarr;</a>
+      <div class="coming-soon__content">
+        <p class="coming-soon__label">The Chapter Room</p>
+        <h1 class="coming-soon__title">Coming Soon</h1>
+        <p class="coming-soon__subtitle">A place to discover books, read together, and make reading part of your life.</p>
+        <h2 style="font-size:var(--text-lg);font-weight:var(--font-weight-light);color:var(--text-secondary);margin-bottom:var(--space-xl);">Get on the List</h2>
+        <form class="coming-soon__form">
+          <input type="email" class="coming-soon__input" placeholder="Enter your email" aria-label="Enter your email" required>
+          <button type="submit" class="coming-soon__submit">Notify Me</button>
+        </form>
+        <p class="newsletter__success">You're on the list! We'll notify you when The Chapter Room opens.</p>
       </div>
     </section>
   </main>
 
+  <script src="/js/api.js?v=20260819"></script>
+  <script src="/js/auth.js?v=20260819"></script>
+  <script src="/js/components.js"></script>
   <script src="/js/main.js?v=20260819"></script>
+  <script src="/js/pages.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var toggle = document.getElementById('menuToggle');

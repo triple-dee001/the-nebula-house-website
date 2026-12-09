@@ -5,6 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Detect current page and run page-specific init
   const path = window.location.pathname;
+  const isChapterRoomLanding = /^\/chapter-room(?:\/index\.html)?\/?$/.test(path);
 
   // Initialize 3D book tilt on any page with a book
   initBook3DTilt();
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else if (path.includes('blog')) {
     initBlogGrid();
   } else if (
+    isChapterRoomLanding ||
     path.includes('the-writers-room') ||
     path.includes('the-opinion-yard') ||
     path.includes('the-publishing-room')
