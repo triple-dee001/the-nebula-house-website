@@ -56,6 +56,7 @@ function initMobileMenu() {
   const mobileMenu = document.querySelector('.mobile-menu');
   if (!toggle || !mobileMenu) return;
 
+  toggle.dataset.nhMainBound = 'true';
   toggle.addEventListener('click', () => {
     toggle.classList.toggle('active');
     mobileMenu.classList.toggle('active');
