@@ -7,12 +7,12 @@
 // Edit this object to change the announcement
 const ANNOUNCEMENT = {
   active: true,
-  text: '🎓 The Nebula Academy: Term 2 is out!!',
-  link: 'the-nebula-academy/term-2/index.html',
-  linkText: 'Enrol Now →',
-  bgColor: '#ffffff',
-  accentColor: '#7928ca',
-  id: 'nebula-announcement-v3', // change this id to force re-show after dismissal
+  text: 'The Nebula House Christmas Reading',
+  link: 'chapter-room/index.html',
+  linkText: 'Read Together This Season',
+  bgColor: '#090909',
+  accentColor: '#ffffff',
+  id: 'nebula-christmas-2026', // change this id to force re-show after dismissal
 };
 
 // ─── INJECT ANNOUNCEMENT BANNER ──────────────
@@ -24,8 +24,12 @@ function injectAnnouncementBanner() {
   style.textContent = `
     #nebula-announcement {
       background: ${ANNOUNCEMENT.bgColor};
-      border-bottom: 2px solid #000000;
-      padding: 0.6rem 0;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.02)),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,0.08) 38px 39px);
+      border-bottom: 1px solid rgba(255,255,255,0.24);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+      padding: 0.72rem 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -39,55 +43,83 @@ function injectAnnouncementBanner() {
       overflow: hidden;
       white-space: nowrap;
       width: 100%;
-      padding-right: 45px;
+      padding-right: 52px;
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
     }
     #nebula-announcement .banner-marquee-text {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
       padding-left: 100%;
-      animation: banner-marquee-scroll 30s linear infinite;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #000000;
+      animation: banner-marquee-scroll 24s linear infinite;
+      font-size: 0.78rem;
+      font-weight: 750;
+      color: #ffffff;
       font-family: var(--font-secondary, 'Inter', sans-serif);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.16em;
+      text-shadow: 0 0 14px rgba(255,255,255,0.24);
+    }
+    #nebula-announcement .banner-marquee-text::before {
+      content: '✦';
+      color: #ffffff;
+      font-size: 0.65rem;
+      animation: banner-sparkle 1.8s ease-in-out infinite;
     }
     #nebula-announcement .banner-link {
       color: ${ANNOUNCEMENT.accentColor};
-      font-weight: 900;
-      text-decoration: underline;
-      margin-left: 1.5rem;
-      font-size: 0.85rem;
-      transition: opacity 0.2s;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 999px;
+      padding: 0.38rem 0.78rem;
+      margin-left: 0.35rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-decoration: none;
+      background: rgba(255,255,255,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
       white-space: nowrap;
     }
-    #nebula-announcement .banner-link:hover { opacity: 0.8; }
+    #nebula-announcement .banner-link:hover { background: #ffffff; color: #090909; transform: translateY(-1px); }
     #nebula-announcement .banner-close {
       position: absolute;
       right: 1rem;
       top: 50%;
       transform: translateY(-50%);
-      background: #ffffff;
-      border: 1px solid #000000;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.32);
       border-radius: 50%;
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #000000;
+      color: #ffffff;
       cursor: pointer;
       font-size: 0.8rem;
       line-height: 1;
       transition: all 0.2s;
       z-index: 10001;
     }
-    #nebula-announcement .banner-close:hover { background: #000000; color: #ffffff; }
+    #nebula-announcement .banner-close:hover { background: #ffffff; color: #090909; }
     body { padding-top: 0; }
     
     @keyframes banner-marquee-scroll {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-100%, 0, 0); }
+    }
+    @keyframes banner-sparkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+    }
+    @media (max-width: 640px) {
+      #nebula-announcement { padding: 0.58rem 0; }
+      #nebula-announcement .banner-marquee-text { font-size: 0.68rem; letter-spacing: 0.11em; }
+      #nebula-announcement .banner-close { right: 0.55rem; width: 26px; height: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #nebula-announcement .banner-marquee-text,
+      #nebula-announcement .banner-marquee-text::before { animation: none; }
     }
   `;
   document.head.appendChild(style);
@@ -114,6 +146,81 @@ function injectAnnouncementBanner() {
     setTimeout(() => banner.remove(), 350);
     sessionStorage.setItem('nebula-banner-' + ANNOUNCEMENT.id, '1');
   });
+}
+
+// ─── CHRISTMAS SNOW ATMOSPHERE ───────────────
+function injectChristmasSnow() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'nebula-snow';
+  canvas.setAttribute('aria-hidden', 'true');
+  Object.assign(canvas.style, {
+    position: 'fixed',
+    inset: '0',
+    width: '100%',
+    height: '100%',
+    pointerEvents: 'none',
+    zIndex: '9998'
+  });
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = width < 640 ? 18 : width < 1024 ? 32 : 48;
+    flakes = Array.from({ length: count }, function (_, index) {
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.8 + Math.random() * (width < 640 ? 1.2 : 1.8),
+        speed: 0.18 + Math.random() * 0.48,
+        drift: -0.12 + Math.random() * 0.24,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.18 + Math.random() * 0.42,
+        index: index
+      };
+    });
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, width, height);
+    flakes.forEach(function (flake) {
+      flake.y += flake.speed;
+      flake.x += flake.drift + Math.sin(time * 0.00045 + flake.phase) * 0.12;
+
+      if (flake.y > height + 4) {
+        flake.y = -4;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x > width + 4) flake.x = -4;
+      if (flake.x < -4) flake.x = width + 4;
+
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + flake.opacity + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  requestAnimationFrame(draw);
 }
 
 // ─── NEWSLETTER POPUP ─────────────────────────
@@ -274,5 +381,6 @@ function injectNewsletterPopup() {
 // ─── INIT ─────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   injectAnnouncementBanner();
+  injectChristmasSnow();
   injectNewsletterPopup();
 });

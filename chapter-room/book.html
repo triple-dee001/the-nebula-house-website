@@ -15,7 +15,7 @@
   <title>Book Overview | The Chapter Room</title>
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/chapter-room.css">
+  <link rel="stylesheet" href="../css/chapter-room.css?v=20261212.7">
 </head>
 <body class="cr-page" data-cr-theme="dark">
 
@@ -33,9 +33,6 @@
           <!-- 2:3 Book Cover Presentation -->
           <div>
             <div id="mount-book-cover" style="box-shadow:0 8px 24px rgba(0,0,0,0.6);"></div>
-            <div style="margin-top:var(--cr-space-3, 0.75rem); text-align:center;">
-              <span class="cr-chip" id="book-recommend-badge">92% of readers recommend this</span>
-            </div>
           </div>
 
           <!-- Metadata & Actions -->
@@ -154,7 +151,7 @@
           </div>
           <div style="background:var(--cr-bg-surface); border:1px solid var(--cr-border-subtle); padding:var(--cr-space-4, 1rem); border-radius:2px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
-              <strong style="color:var(--cr-text-primary); font-size:var(--cr-text-sm);">Marcus Vance</strong>
+              <strong style="color:var(--cr-text-primary); font-size:var(--cr-text-sm);">Tunde Adeyemi</strong>
               <span class="cr-chip" style="font-size:0.7rem;">Would recommend: With caveats (requires patience)</span>
             </div>
             <p style="font-size:var(--cr-text-sm); color:var(--cr-text-secondary); font-style:italic; margin:0 0 0.5rem 0;">
@@ -181,9 +178,9 @@
   <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/chapter-room-config.js"></script>
-  <script src="../js/chapter-room/tokens.js"></script>
-  <script src="../js/chapter-room/data.js"></script>
-  <script src="../js/chapter-room/components.js"></script>
+  <script src="../js/chapter-room/tokens.js?v=20261212.4"></script>
+  <script src="../js/chapter-room/data.js?v=20261212.4"></script>
+  <script src="../js/chapter-room/components.js?v=20261212.4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('mount-nav').innerHTML = CRComponents.renderNav('explore', { rootPath: '../', crPath: '' });
@@ -213,7 +210,6 @@
       document.getElementById('book-time').textContent = book.readingTime;
       if (book.dailyEstimate) document.getElementById('book-daily').textContent = book.dailyEstimate;
       document.getElementById('book-chapters').textContent = book.chapterCount;
-      document.getElementById('book-recommend-badge').textContent = book.recommendRate + '% of readers recommend this';
       document.getElementById('write-reflection-link').href = 'finish.html?book=' + book.id;
 
       // Populate Themes
@@ -230,6 +226,7 @@
         title: book.title,
         author: book.author,
         genre: book.genre,
+        bookId: book.id,
         cover: book.cover,
         fallback: !book.cover
       });

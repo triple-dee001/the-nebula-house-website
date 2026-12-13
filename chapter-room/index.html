@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-cr-theme="dark">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N42VDCV9"></script>
@@ -12,104 +12,320 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/chapter-room/">
   <title>The Chapter Room | The Nebula House</title>
-  <meta name="description" content="The Chapter Room is coming soon. A place to discover books, read together, and make reading part of your life.">
+  <meta name="description" content="A literary institution inside The Nebula House. Discover enduring books, read sequentially, and engage in thoughtful discussion.">
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
-  <link rel="stylesheet" href="/css/styles.css?v=20260819">
+  <!-- Load site styles, Chapter Room foundation, then shared design system -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/chapter-room.css?v=20261212.7">
+  <link rel="stylesheet" href="/css/design-system.css?v=20261210.1">
 </head>
-<body>
-  <nav class="navbar scrolled" id="navbar">
-    <div class="navbar__inner">
-      <div class="navbar__logo">
-        <a href="/"><img src="/assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img"></a>
+<body class="cr-page" data-cr-theme="dark">
+
+  <!-- TOP NAVIGATION (TIER 1 SITE HEADER + TIER 2 SLIM SUBNAV) -->
+  <div id="mount-nav"></div>
+
+  <main id="main-content">
+
+    <!-- 1. EDITORIAL HERO -->
+    <header class="cr-hero" role="region" aria-label="Welcome to The Chapter Room">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="cr-hero__inner">
+        <span class="nh-eyebrow">The Chapter Room</span>
+        <h1 class="cr-hero__title">Read. Think. Discuss.</h1>
+        <p class="cr-hero__desc">
+          A quiet sanctuary to discover enduring books, read sequentially without spoilers, and engage in thoughtful dialogue.
+        </p>
+        <div class="cr-hero__actions">
+          <a href="/chapter-room/book-of-the-month.html" class="nh-btn nh-btn--primary">
+            <span>This Month's Book</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/chapter-room/explore.html" class="nh-btn nh-btn--ghost">
+            <span>Find Your Next Book</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-      <div class="navbar__links">
-        <a href="/" class="navbar__link">Home</a>
-        <a href="/about.html" class="navbar__link">About</a>
-        <div class="navbar__dropdown">
-          <span class="navbar__link navbar__dropdown-trigger">
-            My Rooms
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </span>
-          <div class="navbar__dropdown-menu">
-            <a href="/chapter-room" class="navbar__dropdown-item" aria-current="page">The Chapter Room</a>
-            <a href="/the-writers-room" class="navbar__dropdown-item">The Writer's Room</a>
-            <a href="/the-publishing-room" class="navbar__dropdown-item">The Publishing Room</a>
-            <a href="/the-opinion-yard" class="navbar__dropdown-item">The Opinion Yard</a>
-            <a href="/the-nebula-academy" class="navbar__dropdown-item">The Nebula Academy</a>
+    </header>
+
+    <!-- DISCOVERY PROMPTS -->
+    <section class="cr-discovery-band" aria-label="Discovery Prompts">
+      <div class="container">
+        <div id="mount-discovery-prompts" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- 2. BOOK OF THE MONTH -->
+    <section class="cr-section" id="botm-section" aria-labelledby="botm-heading">
+      <div class="container">
+        <div class="nh-section-head reveal">
+          <p class="nh-eyebrow">01 · What Are We Reading</p>
+          <h2 class="nh-heading" id="botm-heading">Book of the Month · December 2026</h2>
+          <p class="nh-intro">Read together chapter by chapter—future spoilers stay locked until you reach them.</p>
+        </div>
+
+        <div id="mount-botm-card" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- 3. CURATED ENDURING WORKS -->
+    <section class="cr-section section--surface" id="explore-section" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="nh-section-head reveal">
+          <p class="nh-eyebrow">02 · What Can I Read Next</p>
+          <h2 class="nh-heading" id="explore-heading">Curated Enduring Works</h2>
+          <p class="nh-intro">Chosen for depth, staying power, and existential weight across Philosophy, Religion, Fiction, and Non-Fiction.</p>
+        </div>
+
+        <!-- 4 Primary Genres Filter Pills + View Genre Landing Page Link -->
+        <div class="cr-toolbar reveal">
+          <div class="cr-filter-bar" role="toolbar" aria-label="Genre Filter">
+            <button type="button" class="cr-chip is-active" data-genre-filter="all">All Books</button>
+            <button type="button" class="cr-chip" data-genre-filter="Philosophy">Philosophy</button>
+            <button type="button" class="cr-chip" data-genre-filter="Religion">Religion</button>
+            <button type="button" class="cr-chip" data-genre-filter="Fiction">Fiction</button>
+            <button type="button" class="cr-chip" data-genre-filter="Non-Fiction">Non-Fiction</button>
+          </div>
+          <div id="active-genre-portal">
+            <a href="/chapter-room/genre.html?genre=philosophy" id="genre-portal-link" class="nh-btn nh-btn--ghost">
+              <span>Explore Philosophy</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Book Grid -->
+        <div class="cr-book-grid" id="mount-books-grid"></div>
+
+        <div class="cr-section-cta reveal">
+          <a href="/chapter-room/explore.html" class="nh-btn nh-btn--ghost">
+            <span>Browse Full Library &amp; Collections</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RECENT READER THOUGHTS -->
+    <section class="cr-section" id="community-section" aria-labelledby="discussions-heading">
+      <div class="container">
+        <div class="nh-section-head reveal">
+          <p class="nh-eyebrow">03 · Reader Discourse</p>
+          <h2 class="nh-heading" id="discussions-heading">Recent Reader Thoughts</h2>
+          <p class="nh-intro">Every thought belongs to a specific chapter. No superficial likes—only thoughtful discourse.</p>
+        </div>
+
+        <div id="mount-discussions" class="cr-discussions-grid reveal"></div>
+
+        <div class="cr-section-cta reveal">
+          <a href="/chapter-room/community.html" class="nh-btn nh-btn--ghost">
+            <span>Join Literary Discussions</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW CHAPTER ROOM WORKS -->
+    <section class="cr-section section--surface" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="nh-section-head reveal">
+          <p class="nh-eyebrow">04 · The Ethos</p>
+          <h2 class="nh-heading" id="philosophy-heading">How The Chapter Room Works</h2>
+          <p class="nh-intro">Built for unhurried reading, intellectual honesty, and genuine conversation.</p>
+        </div>
+
+        <div class="cr-philosophy-grid stagger-children">
+          <div class="nh-glass-card cr-philosophy-col reveal">
+            <span class="room-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <h3 class="cr-philosophy-title">Sequential Unlocking</h3>
+            <p class="cr-philosophy-text">
+              Read without fear of spoilers. Future chapters, summaries, and comments stay locked until you mark previous chapters complete.
+            </p>
+          </div>
+          <div class="nh-glass-card cr-philosophy-col reveal">
+            <span class="room-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </span>
+            <h3 class="cr-philosophy-title">Guilt-Free Reading</h3>
+            <p class="cr-philosophy-text">
+              No daily streak pressure or gamified badges. You are always allowed to abandon a book that isn't serving you right now.
+            </p>
+          </div>
+          <div class="nh-glass-card cr-philosophy-col reveal">
+            <span class="room-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <h3 class="cr-philosophy-title">Thoughtful Conversation</h3>
+            <p class="cr-philosophy-text">
+              No vanity like buttons or star ratings. Readers engage with ideas through nuanced reactions: <em>Interesting</em>, <em>Made me think</em>, <em>Excellent point</em>, <em>I disagree</em>.
+            </p>
           </div>
         </div>
       </div>
-      <a href="#" class="navbar__account" id="nav-account-icon" title="Account" aria-label="Account">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </a>
-      <button
-        type="button"
-        class="navbar__toggle"
-        id="menuToggle"
-        aria-label="Toggle navigation"
-        aria-controls="mobileMenu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="/" class="mobile-menu__link">Home</a>
-    <a href="/about.html" class="mobile-menu__link">About</a>
-    <div class="mobile-menu__divider"></div>
-    <a href="/chapter-room" class="mobile-menu__link" aria-current="page">The Chapter Room</a>
-    <a href="/the-writers-room" class="mobile-menu__link">The Writer's Room</a>
-    <a href="/the-publishing-room" class="mobile-menu__link">The Publishing Room</a>
-    <a href="/the-opinion-yard" class="mobile-menu__link">The Opinion Yard</a>
-    <a href="/the-nebula-academy" class="mobile-menu__link">The Nebula Academy</a>
-  </div>
-
-  <main id="main-content">
-    <section class="coming-soon" aria-label="The Chapter Room coming soon">
-      <canvas class="coming-soon__canvas" aria-hidden="true"></canvas>
-      <div class="coming-soon__content">
-        <p class="coming-soon__label">The Chapter Room</p>
-        <h1 class="coming-soon__title">Coming Soon</h1>
-        <p class="coming-soon__subtitle">A place to discover books, read together, and make reading part of your life.</p>
-        <h2 style="font-size:var(--text-lg);font-weight:var(--font-weight-light);color:var(--text-secondary);margin-bottom:var(--space-xl);">Get on the List</h2>
-        <form class="coming-soon__form">
-          <input type="email" class="coming-soon__input" placeholder="Enter your email" aria-label="Enter your email" required>
-          <button type="submit" class="coming-soon__submit">Notify Me</button>
-        </form>
-        <p class="newsletter__success">You're on the list! We'll notify you when The Chapter Room opens.</p>
-      </div>
     </section>
+
   </main>
 
-  <script src="/js/api.js?v=20260819"></script>
-  <script src="/js/auth.js?v=20260819"></script>
-  <script src="/js/components.js"></script>
-  <script src="/js/main.js?v=20260819"></script>
-  <script src="/js/pages.js"></script>
+  <!-- CHAPTER ROOM FOOTER -->
+  <div id="mount-footer"></div>
+
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <div id="mount-tabbar"></div>
+
+  <!-- SCRIPTS -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/chapter-room-config.js"></script>
+  <script src="/js/chapter-room/tokens.js?v=20261212.4"></script>
+  <script src="/js/chapter-room/data.js?v=20261212.4"></script>
+  <script src="/js/chapter-room/components.js?v=20261212.4"></script>
+  <script src="/js/motion.js?v=20261209.4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      var toggle = document.getElementById('menuToggle');
-      var menu = document.getElementById('mobileMenu');
-      if (!toggle || !menu) return;
+      // 1. Mount Top Nav & Mobile Tab Bar
+      document.getElementById('mount-nav').innerHTML = CRComponents.renderNav('home');
+      document.getElementById('mount-tabbar').innerHTML = CRComponents.renderTabBar('home');
+      document.getElementById('mount-footer').innerHTML = CRComponents.renderFooter();
 
-      toggle.addEventListener('click', function () {
-        toggle.setAttribute('aria-expanded', String(menu.classList.contains('active')));
-      });
-      menu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          toggle.setAttribute('aria-expanded', 'false');
+      // Mount Discovery Prompts
+      var discoveryEl = document.getElementById('mount-discovery-prompts');
+      if (discoveryEl) {
+        discoveryEl.innerHTML = CRComponents.renderDiscoveryPrompts('all');
+        discoveryEl.querySelectorAll('[data-theme-filter]').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            var theme = pill.getAttribute('data-theme-filter');
+            window.location.href = '/chapter-room/explore.html?theme=' + encodeURIComponent(theme);
+          });
+        });
+      }
+
+      // Check user session for navbar account icon
+      if (typeof getCurrentUser === 'function') {
+        var user = getCurrentUser();
+        if (typeof updateNavbarAuth === 'function') {
+          updateNavbarAuth(user);
+        }
+      }
+
+      // 2. Render Book of the Month Feature Card
+      var botm = CRData.getBookOfTheMonth();
+      if (botm) {
+        var botmProgress = CRData.getReaderProgress(botm.id);
+        var currentCh = botmProgress.currentChapter || 1;
+        var botmHtml = '<div class="cr-botm-card">' +
+          '<div class="cr-botm-card__grid">' +
+            '<div class="cr-botm-card__cover">' +
+              CRComponents.renderBookCover({
+                title: botm.title,
+                author: botm.author,
+                genre: botm.genre,
+                bookId: botm.id,
+                cover: botm.cover,
+                fallback: !botm.cover
+              }) +
+            '</div>' +
+            '<div class="cr-botm-card__content">' +
+              '<div style="display:flex; align-items:center; gap:var(--nh-space-1); margin-bottom:var(--nh-space-2); flex-wrap:wrap;">' +
+                '<span class="cr-chip cr-chip--genre">' + botm.genre + '</span>' +
+                '<span class="cr-chip">' + botm.difficulty + '</span>' +
+                '<span style="font-size:var(--nh-text-xs); color:var(--nh-text-50);">' + botm.readingTime + ' &bull; ' + botm.chapterCount + ' chapters</span>' +
+              '</div>' +
+              '<h3 class="cr-h2" style="margin-top:0; margin-bottom:var(--nh-space-1);"><a href="/chapter-room/book.html?id=' + botm.id + '">' + botm.title + '</a></h3>' +
+              '<p style="font-family:var(--nh-font-display); font-style:italic; font-size:var(--nh-text-base); color:var(--nh-text-70); margin-bottom:var(--nh-space-3);">' +
+                'by ' + botm.author + ' (' + botm.year + ')' +
+              '</p>' +
+              '<p class="cr-botm-card__desc">' + botm.description + '</p>' +
+              '<div class="cr-botm-card__note">' +
+                '<strong>Why we\'re reading it:</strong> ' + botm.whyWeAreReading +
+              '</div>' +
+              '<div style="display:flex; align-items:center; gap:var(--nh-space-2); margin-top:var(--nh-space-4); flex-wrap:wrap;">' +
+                '<a href="/chapter-room/chapter.html?book=' + botm.id + '&chapter=' + currentCh + '" class="nh-btn nh-btn--primary">' +
+                  '<span>Start Reading Chapter ' + currentCh + '</span>' +
+                  '<span class="arrow" aria-hidden="true">→</span>' +
+                '</a>' +
+                '<a href="/chapter-room/book-of-the-month.html" class="nh-btn nh-btn--ghost"><span>Details</span><span class="arrow" aria-hidden="true">→</span></a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+        document.getElementById('mount-botm-card').innerHTML = botmHtml;
+      }
+
+      // 3. Render Books Grid with Live Genre Filter
+      var currentGenre = 'all';
+      function renderBooks(genre) {
+        currentGenre = genre;
+        var books = CRData.getBooksByGenre(genre);
+        var container = document.getElementById('mount-books-grid');
+        if (!container) return;
+        container.innerHTML = books.map(function (book) {
+          return CRComponents.renderBookCard({
+            id: book.id,
+            title: book.title,
+            author: book.author,
+            genre: book.genre,
+            cover: book.cover,
+            desc: book.description,
+            readingTime: book.readingTime,
+            dailyEstimate: book.dailyEstimate,
+            difficulty: book.difficulty,
+            difficultyNote: book.difficultyNote,
+            bookPath: '/chapter-room/book.html?id=' + book.id,
+            fallback: !book.cover
+          });
+        }).join('');
+
+        var portalLink = document.getElementById('genre-portal-link');
+        if (portalLink) {
+          var targetGenre = genre === 'all' ? 'philosophy' : genre.toLowerCase();
+          portalLink.href = '/chapter-room/genre.html?genre=' + encodeURIComponent(targetGenre);
+          portalLink.innerHTML = '<span>' + (genre === 'all' ? 'Explore Philosophy' : 'Explore ' + genre) + '</span><span class="arrow" aria-hidden="true">→</span>';
+        }
+      }
+
+      renderBooks('all');
+
+      // Genre filter pill clicks
+      document.querySelectorAll('[data-genre-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-genre-filter]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          renderBooks(btn.getAttribute('data-genre-filter'));
         });
       });
+
+      // 4. Render Live Discussions
+      var chapter1 = CRData.getChapterContent('notes-from-underground', 1);
+      var chapter2 = CRData.getChapterContent('notes-from-underground', 2);
+      var sampleComments = [];
+      if (chapter1 && chapter1.comments) sampleComments.push(chapter1.comments[0]);
+      if (chapter2 && chapter2.comments) sampleComments.push(chapter2.comments[0]);
+
+      var discussionsHtml = sampleComments.map(function (c) {
+        if (!c) return '';
+        return '<div class="nh-glass-card cr-discussion-card">' +
+          '<div class="cr-discussion-card__meta">' +
+            '<span>From <strong>Notes from Underground</strong> &bull; Chapter ' + c.chapterNumber + '</span>' +
+            '<a href="/chapter-room/chapter.html?book=notes-from-underground&chapter=' + c.chapterNumber + '" class="cr-link">Go to Chapter &rarr;</a>' +
+          '</div>' +
+          CRComponents.renderComment(c) +
+        '</div>';
+      }).join('');
+
+      document.getElementById('mount-discussions').innerHTML = discussionsHtml;
     });
   </script>
 </body>

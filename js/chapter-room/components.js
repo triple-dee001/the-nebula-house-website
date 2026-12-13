@@ -52,7 +52,8 @@ window.CRComponents = (function () {
         '<div class="navbar__inner">' +
           '<div class="navbar__logo">' +
             '<a href="' + rootPath + 'index.html">' +
-              '<img src="' + rootPath + 'assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img">' +
+              '<img src="' + rootPath + 'assets/images/room-icon.png" alt="" class="navbar__logo-img">' +
+              '<span class="navbar__logo-text">The Nebula House</span>' +
             '</a>' +
           '</div>' +
           '<div class="navbar__links">' +
@@ -73,7 +74,7 @@ window.CRComponents = (function () {
             '<a href="' + crPath + 'profile.html" class="navbar__account" id="nav-account-icon" title="Reader Account" aria-label="Reader Account">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>' +
             '</a>' +
-            '<div class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation" role="button" tabindex="0"><span></span><span></span><span></span></div>' +
+            '<button type="button" class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>' +
           '</div>' +
         '</div>' +
       '</nav>' +
@@ -165,30 +166,42 @@ window.CRComponents = (function () {
   }
 
   /**
-   * 3. Typographic Fallback & Image Book Cover Component (2:3 Aspect Ratio)
+   * 3. Licensed Edition Cover Component (2:3 Aspect Ratio)
    */
   function renderBookCover(opts) {
     if (!opts) opts = {};
-    var title = escapeHTML(opts.title || 'Untitled');
-    var author = escapeHTML(opts.author || 'Author');
-    var genre = escapeHTML(opts.genre || 'Literature');
+    var title = opts.title || 'Untitled';
+    var author = opts.author || 'Author';
+    var book = window.CRData && opts.bookId && typeof window.CRData.getBookById === 'function'
+      ? window.CRData.getBookById(opts.bookId)
+      : null;
+    var coverAlt = escapeHTML(opts.coverAlt || (book && book.coverAlt) || (title + ' by ' + author));
+    var coverSourceUrl = opts.coverSourceUrl || (book && book.coverSourceUrl) || '';
+    var coverSource = escapeHTML(opts.coverSource || (book && book.coverSource) || '');
+    var coverLicenseUrl = opts.coverLicenseUrl || (book && book.coverLicenseUrl) || '';
+    var coverChanges = escapeHTML(opts.coverChanges || (book && book.coverChanges) || '');
     var coverUrl = opts.cover;
-    var isFallback = !!opts.fallback || !coverUrl;
+    var coverContent = coverUrl
+      ? '<img src="' + escapeHTML(coverUrl) + '" alt="' + coverAlt + '" class="cr-cover-img" loading="lazy" onerror="this.onerror=null;var missing=document.createElement(\'div\');missing.className=\'cr-cover-missing\';missing.setAttribute(\'role\',\'img\');missing.setAttribute(\'aria-label\',\'Cover image unavailable\');missing.textContent=\'Cover image unavailable\';this.replaceWith(missing);">'
+      : '<div class="cr-cover-missing" role="img" aria-label="Original cover image unavailable for ' + escapeHTML(title) + ' by ' + escapeHTML(author) + '"><span>Original cover image unavailable</span></div>';
+    var coverCredit = coverSourceUrl
+      ? '<figcaption class="cr-cover-credit"><a href="' + escapeHTML(coverSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + (coverSource || 'Cover source') + '</a>' +
+        (coverLicenseUrl ? ' · <a href="' + escapeHTML(coverLicenseUrl) + '" target="_blank" rel="noopener noreferrer">License</a>' : '') +
+        (coverChanges ? ' · ' + coverChanges : '') + '</figcaption>'
+      : '';
 
-    if (!isFallback && coverUrl) {
-      return '<div class="cr-cover-wrap">' +
-        '<img src="' + escapeHTML(coverUrl) + '" alt="' + title + ' by ' + author + '" class="cr-cover-img" loading="lazy" onerror="this.parentElement.outerHTML = CRComponents.renderBookCover({ title: \'' + title.replace(/'/g, "\\'") + '\', author: \'' + author.replace(/'/g, "\\'") + '\', genre: \'' + genre.replace(/'/g, "\\'") + '\', fallback: true });">' +
-      '</div>';
+    if (opts.interactive) {
+      return '<figure class="cr-cover-figure"><div class="cr-book-cover-toggle" role="button" tabindex="0" aria-label="Peek inside ' + escapeHTML(title) + ' by ' + escapeHTML(author) + '" aria-pressed="false">' +
+        '<div class="book-3d">' +
+          '<div class="book-3d__spine" aria-hidden="true"></div>' +
+          '<div class="book-3d__inside" aria-hidden="true"></div>' +
+          '<div class="book-3d__front">' + coverContent + '</div>' +
+          '<div class="book-3d__pages" aria-hidden="true"></div>' +
+        '</div>' +
+      '</div>' + coverCredit + '</figure>';
     }
 
-    return '<div class="cr-cover-fallback" role="img" aria-label="Book cover for ' + title + ' by ' + author + '">' +
-      '<div class="cr-cover-fallback__inner">' +
-        '<span class="cr-cover-fallback__genre">' + genre + '</span>' +
-        '<h3 class="cr-cover-fallback__title">' + title + '</h3>' +
-        '<p class="cr-cover-fallback__author">' + author + '</p>' +
-        '<div class="cr-cover-fallback__publisher">The Chapter Room &bull; Archive</div>' +
-      '</div>' +
-    '</div>';
+    return '<figure class="cr-cover-figure"><div class="cr-cover-wrap">' + coverContent + '</div>' + coverCredit + '</figure>';
   }
 
   /**
@@ -208,43 +221,41 @@ window.CRComponents = (function () {
     var isWishlisted = !!opts.isWishlisted;
     var horizontal = !!opts.horizontal;
     var bookPath = escapeHTML(opts.bookPath || ('/chapter-room/book.html?id=' + id));
-    var isFallback = !!opts.fallback || !opts.cover;
-
     var coverMarkup = renderBookCover({
       title: opts.title,
       author: opts.author,
       genre: opts.genre,
       cover: opts.cover,
-      fallback: isFallback
+      bookId: id,
+      interactive: true
     });
 
-    var dailyBadge = dailyEstimate ? '<span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary);">&bull; ' + dailyEstimate + '</span>' : '';
+    var dailyBadge = dailyEstimate
+      ? '<p class="cr-book-card__estimate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span>' + dailyEstimate + '</span></p>'
+      : '';
 
     return '<article class="cr-book-card ' + (horizontal ? 'cr-book-card--horizontal' : '') + '" data-book-id="' + id + '">' +
       '<div class="cr-book-card__cover-wrap">' +
-        '<span class="cr-chip cr-chip--genre cr-book-card__badge">' + genre + '</span>' +
-        '<button class="cr-book-card__wishlist ' + (isWishlisted ? 'is-active' : '') + '" type="button" aria-label="' + (isWishlisted ? 'Remove from shelf' : 'Save to shelf') + '" title="' + (isWishlisted ? 'On your shelf' : 'Save to shelf') + '" onclick="CRData.moveBookOnShelf(\'' + id + '\', \'wishlist\'); this.classList.toggle(\'is-active\');">' +
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="' + (isWishlisted ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
-        '</button>' +
         coverMarkup +
       '</div>' +
       '<div class="cr-book-card__body">' +
         '<div class="cr-book-card__meta-top">' +
-          '<span class="cr-chip" title="' + difficultyNote + '">' + difficulty + '</span>' +
-          '<span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary);">' + readingTime + '</span>' +
-          dailyBadge +
+          '<span class="cr-book-card__genre">' + genre + '</span>' +
+          '<button class="cr-book-card__wishlist ' + (isWishlisted ? 'is-active' : '') + '" type="button" aria-label="' + (isWishlisted ? 'Remove from shelf' : 'Save to shelf') + '" title="' + (isWishlisted ? 'On your shelf' : 'Save to shelf') + '" onclick="CRData.moveBookOnShelf(\'' + id + '\', \'wishlist\'); this.classList.toggle(\'is-active\');">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="' + (isWishlisted ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>' +
+          '</button>' +
         '</div>' +
+        '<p class="cr-book-card__reading-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>' + readingTime + '</p>' +
         '<h3 class="cr-book-card__title"><a href="' + bookPath + '">' + title + '</a></h3>' +
         '<p class="cr-book-card__author">by ' + author + '</p>' +
+        '<span class="cr-book-card__difficulty" title="' + difficultyNote + '">' + difficulty + '</span>' +
         '<p class="cr-book-card__desc">' + desc + '</p>' +
+        dailyBadge +
         '<div class="cr-book-card__footer">' +
-          '<span style="font-style:italic; font-size:var(--cr-text-xs); color:var(--cr-text-secondary);">' + difficultyNote + '</span>' +
-          '<div style="display:flex; gap:0.5rem; align-items:center;">' +
-            '<a href="' + bookPath + '" class="btn" style="padding:0.45rem 0.9rem; font-size:var(--cr-text-xs);">' +
-              '<span><span class="btn__label-full">Read Book</span><span class="btn__label-short">Read</span></span>' +
-              '<span class="arrow">&rarr;</span>' +
-            '</a>' +
-          '</div>' +
+          '<span class="cr-book-card__note">' + difficultyNote + '</span>' +
+          '<a href="' + bookPath + '" class="nh-btn nh-btn--ghost cr-book-card__read">' +
+            '<span>Read Book</span><span class="arrow" aria-hidden="true">→</span>' +
+          '</a>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -305,45 +316,36 @@ window.CRComponents = (function () {
    */
   function renderReactions(opts) {
     if (!opts) opts = {};
-    var interesting = opts.interesting !== undefined ? opts.interesting : 12;
-    var madeMeThink = opts.madeMeThink !== undefined ? opts.madeMeThink : 8;
-    var excellentPoint = opts.excellentPoint !== undefined ? opts.excellentPoint : 5;
-    var iDisagree = opts.iDisagree !== undefined ? opts.iDisagree : 2;
     var userReactions = opts.userReactions || [];
 
     var reactions = [
       {
         id: 'interesting',
         label: 'Interesting',
-        count: interesting,
         svg: '<svg class="cr-reaction-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'
       },
       {
         id: 'madeMeThink',
         label: 'Made me think',
-        count: madeMeThink,
         svg: '<svg class="cr-reaction-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
       },
       {
         id: 'excellentPoint',
         label: 'Excellent point',
-        count: excellentPoint,
         svg: '<svg class="cr-reaction-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>'
       },
       {
         id: 'iDisagree',
         label: 'I disagree',
-        count: iDisagree,
         svg: '<svg class="cr-reaction-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>'
       }
     ];
 
     var buttonsHtml = reactions.map(function(r) {
       var active = userReactions.indexOf(r.id) !== -1;
-      return '<button type="button" class="cr-reaction-btn ' + (active ? 'is-reacted' : '') + '" data-reaction="' + r.id + '" aria-pressed="' + active + '" aria-label="' + r.label + ' (' + r.count + ')">' +
+      return '<button type="button" class="cr-reaction-btn ' + (active ? 'is-reacted' : '') + '" data-reaction="' + r.id + '" aria-pressed="' + active + '" aria-label="' + r.label + '">' +
         r.svg +
         '<span>' + r.label + '</span>' +
-        '<span class="cr-reaction-btn__count">' + r.count + '</span>' +
       '</button>';
     }).join('');
 
@@ -356,7 +358,7 @@ window.CRComponents = (function () {
   function renderComment(opts) {
     if (!opts) opts = {};
     var id = escapeHTML(opts.id || 'c1');
-    var author = escapeHTML(opts.author || 'Elena Vance');
+    var author = escapeHTML(opts.author || 'Zainab Bello');
     var time = escapeHTML(opts.time || '2 hours ago');
     var text = escapeHTML(opts.text || 'The narrator’s rejection of the "crystal palace" reveals the central paradox: humanity would rather suffer irrational agony than surrender free will to mathematical determinism.');
     var isSpoiler = !!opts.isSpoiler;
@@ -578,17 +580,16 @@ window.CRComponents = (function () {
             '<p class="footer__tagline">The Chapter Room &mdash; A literary institution. Guilt-free reading, sequential unlocking, and thoughtful conversation.</p>' +
           '</div>' +
           '<div class="footer__col">' +
-            '<h4 class="footer__title">Chapter Room</h4>' +
+            '<h4 class="footer__title">Reader Links</h4>' +
             '<a href="' + crPath + 'index.html" class="footer__link">Home</a>' +
-            '<a href="' + crPath + 'explore.html" class="footer__link">Explore Books</a>' +
+            '<a href="' + crPath + 'explore.html" class="footer__link">Explore</a>' +
             '<a href="' + crPath + 'book-of-the-month.html" class="footer__link">Book of the Month</a>' +
-            '<a href="' + crPath + 'my-reading.html" class="footer__link">My Reading Shelf</a>' +
+            '<a href="' + crPath + 'my-reading.html" class="footer__link">My Reading</a>' +
             '<a href="' + crPath + 'community.html" class="footer__link">Community</a>' +
             '<a href="' + crPath + 'profile.html" class="footer__link">Reader Profile</a>' +
           '</div>' +
           '<div class="footer__col">' +
             '<h4 class="footer__title">Rooms</h4>' +
-            '<a href="' + crPath + 'index.html" class="footer__link">The Chapter Room</a>' +
             '<a href="' + rootPath + 'the-writers-room.html" class="footer__link">The Writer\'s Room</a>' +
             '<a href="' + rootPath + 'the-publishing-room.html" class="footer__link">The Publishing Room</a>' +
             '<a href="' + rootPath + 'the-opinion-yard.html" class="footer__link">The Opinion Yard</a>' +
@@ -596,41 +597,55 @@ window.CRComponents = (function () {
           '</div>' +
           '<div class="footer__col">' +
             '<h4 class="footer__title">Connect</h4>' +
+            '<a href="mailto:kelechioji@thenebulahouse.com" class="footer__link">Email</a>' +
             '<a href="https://www.instagram.com/the_nebula_house" target="_blank" rel="noopener" class="footer__link">Instagram</a>' +
             '<a href="https://youtube.com/@kelechi_oji" target="_blank" rel="noopener" class="footer__link">YouTube</a>' +
           '</div>' +
         '</div>' +
         '<div class="footer__bottom">' +
           '<p>&copy; ' + year + ' The Nebula House. All Rights Reserved.</p>' +
-          '<div class="footer__social">' +
-            '<a href="https://www.instagram.com/the_nebula_house" target="_blank" rel="noopener">Instagram</a>' +
-            '<a href="https://youtube.com/@kelechi_oji" target="_blank" rel="noopener">YouTube</a>' +
-          '</div>' +
         '</div>' +
       '</div>' +
     '</footer>';
   }
 
-  // Delegated event listener for mobile menu toggle on Chapter Room pages
   if (typeof document !== 'undefined') {
     document.addEventListener('click', function (e) {
-      var toggle = e.target.closest('#menuToggle, .navbar__toggle');
+      var target = e.target;
+      if (!target || typeof target.closest !== 'function') return;
+
+      var toggle = target.closest('#menuToggle, .navbar__toggle');
       if (toggle) {
-        toggle.classList.toggle('active');
         var mobileMenu = document.getElementById('mobileMenu') || document.querySelector('.mobile-menu');
-        if (mobileMenu) {
-          mobileMenu.classList.toggle('active');
-          document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-        }
+        if (!mobileMenu) return;
+        var isOpen = mobileMenu.classList.toggle('active');
+        toggle.classList.toggle('active', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        return;
       }
-      var mobileLink = e.target.closest('.mobile-menu__link');
-      if (mobileLink) {
+
+      if (target.closest('.mobile-menu__link')) {
         var menu = document.getElementById('mobileMenu') || document.querySelector('.mobile-menu');
-        var tog = document.getElementById('menuToggle') || document.querySelector('.navbar__toggle');
+        var menuToggle = document.getElementById('menuToggle') || document.querySelector('.navbar__toggle');
         if (menu) menu.classList.remove('active');
-        if (tog) tog.classList.remove('active');
+        if (menuToggle) {
+          menuToggle.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
         document.body.style.overflow = '';
       }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var mobileMenu = document.getElementById('mobileMenu') || document.querySelector('.mobile-menu');
+      var toggle = document.getElementById('menuToggle') || document.querySelector('.navbar__toggle');
+      if (!mobileMenu || !toggle || !mobileMenu.classList.contains('active')) return;
+      mobileMenu.classList.remove('active');
+      toggle.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
     });
   }
 

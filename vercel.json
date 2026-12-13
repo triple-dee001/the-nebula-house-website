@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/chapter-room/index.html", "destination": "/chapter-room", "permanent": false },
+    { "source": "/chapter-room/index", "destination": "/chapter-room", "permanent": false },
     { "source": "/my-thoughts", "destination": "/the-writers-room", "permanent": false },
     { "source": "/my-thoughts.html", "destination": "/the-writers-room", "permanent": false },
     { "source": "/the-chapter-room", "destination": "/chapter-room", "permanent": false },
@@ -16,8 +18,6 @@
     { "source": "/thread", "destination": "/chapter-room/thread", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/chapter-room", "destination": "/chapter-room/index.html" },
-    { "source": "/chapter-room/", "destination": "/chapter-room/index.html" },
     { "source": "/the-chapter-room", "destination": "/the-chapter-room.html" },
     { "source": "/the-chapter-room.html", "destination": "/the-chapter-room.html" },
     {

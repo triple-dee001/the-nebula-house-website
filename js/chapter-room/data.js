@@ -34,7 +34,7 @@ window.CRData = (function () {
       difficultyNote: 'Take your time with this one. There is no need to rush.',
       recommendRate: 92,
       isBotm: true,
-      botmMonth: 'October 2026',
+      botmMonth: 'December 2026',
       tagline: 'An unflinching probe into spite, free will, and the limits of rationalism.',
       description: 'A dark, introspective novella exploring the mind of a bitter, isolated man in conflict with society and himself. Through sharp irony and psychological depth, it questions rationality, free will, and the contradictions of human nature.',
       generalSummary: 'Notes from Underground is a psychological and philosophical exploration of isolation, consciousness, freedom, and self-contradiction. Written as the confessions of a retired civil servant living in a miserable basement apartment in St. Petersburg, it mounts an impassioned defense of human irrationality against the tidy socialist utopias and mathematical formulas of the nineteenth century.',
@@ -53,7 +53,8 @@ window.CRData = (function () {
       genre: 'Non-Fiction',
       genres: ['Non-Fiction', 'Philosophy', 'Memoir'],
       themes: ['Meaning', 'Freedom', 'Human Nature', 'Death'],
-      cover: '/assets/images/mans-search.png',
+      cover: '/assets/images/book-covers/mans-search-for-meaning-provided.webp',
+      coverAlt: 'Man’s Search for Meaning by Viktor E. Frankl, featuring a bird above a concentration camp fence',
       readingTime: '4.0 hrs',
       dailyEstimate: 'Approximately 25 minutes/day for 8 days',
       chapterCount: 4,
@@ -79,7 +80,8 @@ window.CRData = (function () {
       genre: 'Non-Fiction',
       genres: ['Non-Fiction', 'Philosophy'],
       themes: ['Power', 'Human Nature', 'History'],
-      cover: '',
+      cover: '/assets/images/book-covers/the-prince-provided.webp',
+      coverAlt: 'Second edition of The Prince by Niccolò Machiavelli, featuring a portrait of the author',
       readingTime: '3.0 hrs',
       dailyEstimate: 'Approximately 20 minutes/day for 8 days',
       chapterCount: 5,
@@ -105,7 +107,8 @@ window.CRData = (function () {
       genre: 'Religion',
       genres: ['Religion', 'Philosophy', 'Classics'],
       themes: ['Faith', 'Meaning', 'Death', 'Human Nature'],
-      cover: '/assets/images/book-of-job.png',
+      cover: '/assets/images/book-covers/the-book-of-job-provided.webp',
+      coverAlt: 'The Book of Job: Punishment and Reward, showing Job in prayer',
       readingTime: '3.0 hrs',
       dailyEstimate: 'Approximately 20 minutes/day for 7 days',
       chapterCount: 5,
@@ -131,7 +134,8 @@ window.CRData = (function () {
       genre: 'Religion',
       genres: ['Religion', 'Philosophy', 'Non-Fiction'],
       themes: ['Faith', 'Identity', 'Love', 'Meaning', 'Human Nature'],
-      cover: '',
+      cover: '/assets/images/book-covers/confessions-provided.webp',
+      coverAlt: 'Confessions by Saint Augustine of Hippo, translated by Anthony Esolen',
       readingTime: '5.5 hrs',
       dailyEstimate: 'Approximately 25 minutes/day for 14 days',
       chapterCount: 6,
@@ -157,7 +161,8 @@ window.CRData = (function () {
       genre: 'Fiction',
       genres: ['Fiction', 'Philosophy', 'Religion'],
       themes: ['Faith', 'Freedom', 'Love', 'Human Nature', 'Meaning'],
-      cover: '',
+      cover: '/assets/images/book-covers/brothers-karamazov-provided.webp',
+      coverAlt: 'The Brothers Karamazov by Fyodor Dostoyevsky, with a portrait of the author',
       readingTime: '18.0 hrs',
       dailyEstimate: 'Approximately 35 minutes/day for 30 days',
       chapterCount: 12,
@@ -183,7 +188,8 @@ window.CRData = (function () {
       genre: 'Fiction',
       genres: ['Fiction', 'Classics'],
       themes: ['Identity', 'Human Nature', 'Death'],
-      cover: '/assets/images/metamrphosis.png',
+      cover: '/assets/images/book-covers/metamorphosis-provided.webp',
+      coverAlt: 'The Metamorphosis by Franz Kafka, with a reflective sphere over a checkerboard',
       readingTime: '2.5 hrs',
       dailyEstimate: 'Approximately 20 minutes/day for 6 days',
       chapterCount: 3,
@@ -208,7 +214,8 @@ window.CRData = (function () {
       genre: 'Philosophy',
       genres: ['Philosophy', 'Classics', 'Non-Fiction'],
       themes: ['Death', 'Meaning', 'Human Nature', 'Power'],
-      cover: '',
+      cover: '/assets/images/book-covers/meditations-provided.webp',
+      coverAlt: 'Meditations by Marcus Aurelius, featuring a red and white bird on a black cover',
       readingTime: '4.5 hrs',
       dailyEstimate: 'Approximately 15 minutes/day for 14 days',
       chapterCount: 12,
@@ -234,7 +241,8 @@ window.CRData = (function () {
       genre: 'Fiction',
       genres: ['Fiction', 'Philosophy'],
       themes: ['Freedom', 'Death', 'Identity', 'Meaning'],
-      cover: '',
+      cover: '/assets/images/book-covers/the-stranger-provided.webp',
+      coverAlt: 'The Stranger by Albert Camus on a white cover with black radial lines',
       readingTime: '3.2 hrs',
       dailyEstimate: 'Approximately 20 minutes/day for 8 days',
       chapterCount: 6,
@@ -439,7 +447,7 @@ window.CRData = (function () {
         id: 'c101',
         bookId: 'notes-from-underground',
         chapterNumber: 1,
-        author: 'Marcus Vance',
+        author: 'Tunde Adeyemi',
         time: '3 hours ago',
         text: 'The underground man’s insistence on keeping his liver diseased purely out of spite is the most radical philosophical joke in nineteenth-century literature. It is his way of saying: I am a person, not a mathematical sum.',
         isSpoiler: false,
@@ -447,7 +455,7 @@ window.CRData = (function () {
         replies: [
           {
             id: 'r101-1',
-            author: 'Elena Vance',
+            author: 'Zainab Bello',
             time: '2 hours ago',
             text: 'I agree completely. In a world that tells us happiness is just correct habit tracking and clean living, Dostoevsky reminds us how much of our soul is driven by irrational contradiction.',
             isSpoiler: false,
@@ -467,7 +475,7 @@ window.CRData = (function () {
         id: 'c102',
         bookId: 'notes-from-underground',
         chapterNumber: 1,
-        author: 'Sarah Lin',
+        author: 'Amina Yusuf',
         time: 'Yesterday',
         text: 'The distinction he draws between the "man of acute consciousness" and the "man of action" is brilliant. Action requires blind faith in a simple premise; deep reflection reveals infinite regress.',
         isSpoiler: false,
@@ -480,7 +488,7 @@ window.CRData = (function () {
         id: 'c201',
         bookId: 'notes-from-underground',
         chapterNumber: 2,
-        author: 'Gabriel Osei',
+        author: 'Chinedu Nwosu',
         time: '5 hours ago',
         text: 'The rejection of 2x2=4 is Dostoevsky’s finest paragraph. Utopias fail because human beings would rather stick gold pins into themselves than surrender the unpredictability of their own desires.',
         isSpoiler: false,
@@ -491,7 +499,7 @@ window.CRData = (function () {
         id: 'c202',
         bookId: 'notes-from-underground',
         chapterNumber: 2,
-        author: 'Sophia Chen',
+        author: 'Ifeoma Okafor',
         time: 'Yesterday',
         text: 'The Crystal Palace was London’s 1851 Great Exhibition building. Dostoevsky visited it and was horrified: he saw human beings worshiping the machine.',
         isSpoiler: false,
@@ -530,7 +538,7 @@ window.CRData = (function () {
     },
     'marcus': {
       id: 'marcus',
-      name: 'Marcus Vance',
+      name: 'Tunde Adeyemi',
       joinedYear: 2024,
       avatar: 'M',
       bio: 'Investigating political philosophy, ethics, and ancient statecraft.',
@@ -553,7 +561,7 @@ window.CRData = (function () {
     },
     'elena': {
       id: 'elena',
-      name: 'Elena Vance',
+      name: 'Zainab Bello',
       joinedYear: 2025,
       avatar: 'E',
       bio: 'Drawn to nineteenth-century psychological realism and moral theology.',
@@ -751,7 +759,27 @@ window.CRData = (function () {
   function getStoredComments() {
     try {
       var raw = localStorage.getItem(STORAGE_COMMENTS_KEY);
-      return raw ? JSON.parse(raw) : INITIAL_COMMENTS;
+      var comments = raw ? JSON.parse(raw) : INITIAL_COMMENTS;
+      var removedTestPost = false;
+
+      Object.keys(comments).forEach(function(chapterKey) {
+        if (!Array.isArray(comments[chapterKey])) return;
+
+        var filtered = comments[chapterKey].filter(function(comment) {
+          var isTestPost = comment &&
+            comment.author === 'Reader' &&
+            typeof comment.text === 'string' &&
+            comment.text.trim().toLowerCase().replace(/[.!?]+$/, '') === 'i think he is craxy';
+
+          if (isTestPost) removedTestPost = true;
+          return !isTestPost;
+        });
+
+        comments[chapterKey] = filtered;
+      });
+
+      if (removedTestPost) saveStoredComments(comments);
+      return comments;
     } catch (e) {
       return INITIAL_COMMENTS;
     }
@@ -770,18 +798,18 @@ window.CRData = (function () {
         {
           id: 'p1',
           bookId: 'notes-from-underground',
-          targetDate: '2026-10-31',
+          targetDate: '2026-12-31',
           frequency: '1 ch / 2 days',
           active: true,
-          label: 'October Community Read'
+          label: 'December Community Read'
         },
         {
           id: 'p2',
           bookId: 'the-prince',
-          targetDate: '2026-11-20',
+          targetDate: '2026-12-20',
           frequency: '2 ch / week',
           active: false,
-          label: 'November Statecraft'
+          label: 'December Statecraft'
         }
       ];
     } catch (e) {

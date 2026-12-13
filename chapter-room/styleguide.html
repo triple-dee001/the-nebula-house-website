@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <!-- Load site styles first, then chapter room design system -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/chapter-room.css">
+  <link rel="stylesheet" href="../css/chapter-room.css?v=20261212.7">
   <style>
     /* Styleguide presentation helper styles */
     .sg-container {
@@ -414,9 +414,9 @@
 
   <!-- SCRIPTS -->
   <script src="../js/chapter-room-config.js"></script>
-  <script src="../js/chapter-room/tokens.js"></script>
-  <script src="../js/chapter-room/data.js"></script>
-  <script src="../js/chapter-room/components.js"></script>
+  <script src="../js/chapter-room/tokens.js?v=20261212.4"></script>
+  <script src="../js/chapter-room/data.js?v=20261212.4"></script>
+  <script src="../js/chapter-room/components.js?v=20261212.4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // 1. Mount Top Navigation (Tier 1 site header + Tier 2 slim subnav)
@@ -522,7 +522,7 @@
       // 7. Mount Comment Items
       document.getElementById('mount-comment-standard').innerHTML = CRComponents.renderComment({
         id: 'c101',
-        author: 'Marcus Vance',
+        author: 'Tunde Adeyemi',
         time: '3 hours ago',
         text: 'Notice how the underground man explicitly refuses to be seen by a doctor out of spite. His illness is not purely bodily; it is an existential assertion against the medicalized rationality of 19th-century positivism.',
         isSpoiler: false,
@@ -537,7 +537,7 @@
 
       document.getElementById('mount-comment-spoiler').innerHTML = CRComponents.renderComment({
         id: 'c102',
-        author: 'Sophia Chen',
+        author: 'Ifeoma Okafor',
         time: 'Yesterday',
         text: 'The climax with Liza reveals his ultimate cowardice: when presented with genuine human compassion, he retreats immediately back into his intellectual spite because intimacy demands vulnerability he cannot endure.',
         isSpoiler: true,

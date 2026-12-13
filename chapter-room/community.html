@@ -13,10 +13,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Literary Community & Discourse | The Chapter Room</title>
-  <meta name="description" content="Engage in thoughtful discourse, explore discussions of the week, discover active readers, and share recommendations.">
+  <meta name="description" content="Read one chapter at a time, then join a spoiler-aware discussion built around a weekly seminar question.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter Room Community | The Nebula House">
+  <meta property="og:description" content="Read one chapter at a time, then join a spoiler-aware discussion built around a weekly seminar question.">
+  <meta property="og:url" content="https://www.thenebulahouse.com/chapter-room/community">
+  <meta property="og:image" content="https://www.thenebulahouse.com/assets/images/library-bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chapter Room Community | The Nebula House">
+  <meta name="twitter:description" content="Chapter-anchored reading and thoughtful, spoiler-aware conversation.">
+  <meta name="twitter:image" content="https://www.thenebulahouse.com/assets/images/library-bg.jpg">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/chapter-room.css">
+  <link rel="stylesheet" href="../css/chapter-room.css?v=20261212.7">
 </head>
 <body class="cr-page" data-cr-theme="dark">
 
@@ -25,60 +34,63 @@
 
   <main class="cr-container" id="main-content" style="padding-top:var(--cr-space-8, 2rem); padding-bottom:var(--cr-space-16, 4rem);">
 
-    <header class="cr-section-header">
+    <header class="cr-section-header" aria-labelledby="community-heading">
       <span class="cr-section-header__label">LITERARY FORUM & READERS</span>
-      <h1 class="cr-section-header__title">Community & Thoughtful Discourse</h1>
+      <h1 class="cr-section-header__title" id="community-heading">Community & Thoughtful Discourse</h1>
       <p class="cr-section-header__desc">
-        No superficial vanity metrics or algorithmic noise. Every conversation is anchored in a specific chapter, protected from spoilers, and driven by reflection.
+        Read at your own pace. Chapter discussions unlock as you finish the reading, and a weekly seminar question gives each conversation a shared focus.
       </p>
       <div class="cr-section-header__rule"></div>
     </header>
 
-    <!-- DISCUSSION OF THE WEEK (FEATURED ESSAY PROMPT - Section 34 of Spec) -->
-    <section class="cr-section cr-section--surface" style="border:1px solid var(--cr-border-subtle); border-radius:var(--cr-radius-xs, 2px); padding:var(--cr-space-6, 1.5rem); margin-bottom:var(--cr-space-8, 2rem);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
-        <span class="cr-chip cr-chip--accent" style="font-weight:700;">DISCUSSION OF THE WEEK &bull; OCT 12–19</span>
-        <span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary);">From <strong>Notes from Underground</strong> &bull; Chapter 2</span>
+    <section class="cr-onboarding" aria-labelledby="cr-onboarding-title">
+      <div class="cr-onboarding__intro">
+        <span class="cr-section-header__label">HOW IT WORKS</span>
+        <h2 class="cr-h2" id="cr-onboarding-title">A thoughtful conversation, one chapter at a time.</h2>
       </div>
-
-      <h2 class="cr-h2" style="margin-top:0.25rem; margin-bottom:var(--cr-space-3, 0.75rem);">
-        The Underground Man vs. The Crystal Palace: Is irrationality necessary for true human freedom?
-      </h2>
-
-      <p class="cr-reading-text" style="font-size:var(--cr-text-base); color:var(--cr-text-secondary); max-width:760px; margin-bottom:var(--cr-space-4, 1rem);">
-        Dostoevsky asserts that if human beings were provided with complete material perfection, mathematical peace, and infallible scientific direction, they would deliberately smash the system—purely to prove they are free men and not piano keys. Do modern algorithmic systems prove him right?
-      </p>
-
-      <div style="display:flex; align-items:center; gap:var(--cr-space-4, 1rem); flex-wrap:wrap;">
-        <a href="chapter.html?book=notes-from-underground&chapter=2" class="btn">
-          <span>Join This Discussion</span>
-          <span class="arrow">&rarr;</span>
-        </a>
-        <span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary);">47 reader notes &bull; 92 reactions</span>
-      </div>
+      <ol class="cr-onboarding__steps">
+        <li><span class="cr-onboarding__number">01</span><span><strong>Pick a book</strong><small>Choose a work from the curated library.</small></span></li>
+        <li><span class="cr-onboarding__number">02</span><span><strong>Read the chapter</strong><small>Move through the book at your own pace.</small></span></li>
+        <li><span class="cr-onboarding__number">03</span><span><strong>Unlock its discussion</strong><small>Share a reflection without future-chapter spoilers.</small></span></li>
+      </ol>
+      <button type="button" class="btn cr-community-signup" id="community-signup">
+        <span>Create your reader account</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </button>
     </section>
 
-    <!-- COMMUNITY NAVIGATION TABS (Section 24 of Spec) -->
-    <div class="cr-filter-bar" id="community-tabs" role="tablist" style="margin-bottom:var(--cr-space-6, 1.5rem);">
-      <button type="button" class="cr-chip is-active" data-view="discussing" role="tab" aria-selected="true">
-        Currently Discussing
+    <section class="cr-weekly-prompt cr-section cr-section--surface" aria-labelledby="weekly-prompt-title">
+      <div class="cr-weekly-prompt__meta">
+        <span class="cr-chip cr-chip--accent">WEEKLY SEMINAR QUESTION</span>
+        <span class="cr-reading-progress" id="reading-progress-label">YOUR READING PROGRESS</span>
+      </div>
+      <p class="cr-weekly-prompt__source">Notes from Underground <span aria-hidden="true">&bull;</span> Chapter 2</p>
+      <h2 class="cr-h2" id="weekly-prompt-title">The Underground Man vs. The Crystal Palace: Is irrationality necessary for true human freedom?</h2>
+      <p class="cr-reading-text cr-weekly-prompt__description">
+        Dostoevsky argues that people might reject a life of perfect material comfort simply to prove they are free, not piano keys. Do modern algorithmic systems prove him right?
+      </p>
+      <a href="chapter.html?book=notes-from-underground&chapter=2" class="btn cr-community-signup">
+        <span>Read Chapter 2 to join</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
+    <div class="cr-filter-bar" id="community-tabs" role="tablist" aria-label="Community sections">
+      <button type="button" class="cr-chip is-active" data-view="discussing" role="tab" aria-selected="true" aria-controls="mount-community-content" id="tab-discussions">
+        Chapter Discussions
       </button>
-      <button type="button" class="cr-chip" data-view="new" role="tab" aria-selected="false">
-        New Discussions
-      </button>
-      <button type="button" class="cr-chip" data-view="thoughtful" role="tab" aria-selected="false">
+      <button type="button" class="cr-chip" data-view="thoughtful" role="tab" aria-selected="false" aria-controls="mount-community-content" id="tab-thoughtful">
         Most Thoughtful
       </button>
-      <button type="button" class="cr-chip" data-view="readers" role="tab" aria-selected="false">
+      <button type="button" class="cr-chip" data-view="readers" role="tab" aria-selected="false" aria-controls="mount-community-content" id="tab-readers">
         Readers Directory
       </button>
-      <button type="button" class="cr-chip" data-view="recommendations" role="tab" aria-selected="false">
+      <button type="button" class="cr-chip" data-view="recommendations" role="tab" aria-selected="false" aria-controls="mount-community-content" id="tab-recommendations">
         Community Recommendations
       </button>
     </div>
 
-    <!-- TAB VIEW CONTAINER -->
-    <div id="mount-community-content"></div>
+    <div id="mount-community-content" role="tabpanel" aria-labelledby="tab-discussions" tabindex="0"></div>
 
   </main>
 
@@ -92,9 +104,9 @@
   <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/chapter-room-config.js"></script>
-  <script src="../js/chapter-room/tokens.js"></script>
-  <script src="../js/chapter-room/data.js"></script>
-  <script src="../js/chapter-room/components.js"></script>
+  <script src="../js/chapter-room/tokens.js?v=20261213.1"></script>
+  <script src="../js/chapter-room/data.js?v=20261213.1"></script>
+  <script src="../js/chapter-room/components.js?v=20261213.1"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('mount-nav').innerHTML = CRComponents.renderNav('community', { rootPath: '../', crPath: '' });
@@ -102,84 +114,153 @@
       document.getElementById('mount-footer').innerHTML = CRComponents.renderFooter({ rootPath: '../', crPath: '' });
 
       var currentView = 'discussing';
+      var bookId = 'notes-from-underground';
+      var book = CRData.getAllBooks().find(function (item) { return item.id === bookId; });
+      var progress = CRData.getReaderProgress(bookId);
+      var progressLabel = document.getElementById('reading-progress-label');
+      var signupButton = document.getElementById('community-signup');
+
+      if (progressLabel && progress) {
+        progressLabel.textContent = 'YOUR READING PROGRESS · CHAPTER ' + progress.currentChapter;
+      }
+
+      var weeklyLink = document.querySelector('.cr-weekly-prompt > a');
+      if (weeklyLink && book) {
+        var targetChapter = CRData.isChapterUnlocked(bookId, 2) ? 2 : 1;
+        weeklyLink.href = 'chapter.html?book=' + bookId + '&chapter=' + targetChapter;
+        weeklyLink.querySelector('span').textContent = targetChapter === 2
+          ? 'Join the Chapter 2 discussion'
+          : 'Read Chapter 1 to unlock the discussion';
+      }
+
+      if (signupButton) {
+        signupButton.hidden = typeof getCurrentUser === 'function' && !!getCurrentUser();
+        signupButton.addEventListener('click', function () {
+          if (typeof openAuthModal === 'function') openAuthModal();
+        });
+      }
+
+      function updateContainer(markup, scrollPosition) {
+        var container = document.getElementById('mount-community-content');
+        var containerTop = container.getBoundingClientRect().top + scrollPosition;
+        var footer = document.getElementById('mount-footer');
+        var footerHeight = footer ? footer.getBoundingClientRect().height : 0;
+        container.style.minHeight = '';
+        container.innerHTML = markup;
+        var requiredHeight = scrollPosition + window.innerHeight - containerTop - footerHeight;
+        container.style.minHeight = Math.max(container.scrollHeight, requiredHeight, 0) + 'px';
+        window.requestAnimationFrame(function () {
+          window.scrollTo(0, scrollPosition);
+        });
+      }
 
       function renderView() {
         var container = document.getElementById('mount-community-content');
+        var scrollPosition = window.scrollY;
 
-        // View 1: Readers Directory (Section 24 & 25)
         if (currentView === 'readers') {
           var readers = CRData.getAllReaders();
-          container.innerHTML = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:var(--cr-space-4, 1rem);">' +
+          updateContainer(
+            '<aside class="cr-sample-notice" aria-label="Sample reader profiles">' +
+              '<strong>Sample profiles</strong><span>These reader profiles are examples, not verified community members.</span>' +
+            '</aside>' +
+            '<div class="cr-reader-grid">' +
             readers.map(function (r) {
               return CRComponents.renderReaderCard(r);
             }).join('') +
-          '</div>';
+            '</div>',
+            scrollPosition
+          );
           return;
         }
 
-        // View 2: Community Recommendations ("What book changed the way you think?")
         if (currentView === 'recommendations') {
           var books = CRData.getAllBooks();
-          books.sort(function (a, b) { return (b.recommendRate || 0) - (a.recommendRate || 0); });
-
-          var banner = '<div style="background:var(--cr-bg-surface); border:1px solid var(--cr-border-subtle); padding:var(--cr-space-4, 1rem); border-radius:2px; margin-bottom:var(--cr-space-4, 1rem);">' +
-            '<span class="cr-chip cr-chip--accent" style="margin-bottom:0.25rem; display:inline-block;">COMMUNITY QUESTION</span>' +
-            '<h3 class="cr-h3" style="margin:0.25rem 0;">"What book changed the way you think?"</h3>' +
-            '<p style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin:0;">Readers share titles with profound philosophical staying power.</p>' +
+          var banner = '<div class="cr-recommendations-intro">' +
+            '<span class="cr-section-header__label">COMMUNITY QUESTION</span>' +
+            '<h2 class="cr-h2">What book changed the way you think?</h2>' +
+            '<p>Explore enduring works selected for readers drawn to questions of meaning, freedom, faith, and human nature.</p>' +
           '</div>';
 
-          container.innerHTML = banner + '<div style="display:flex; flex-direction:column; gap:var(--cr-space-4, 1rem);">' +
+          updateContainer(banner + '<div class="cr-recommendation-list">' +
             books.map(function (b) {
-              return '<div style="background:var(--cr-bg-surface); border:1px solid var(--cr-border-subtle); padding:var(--cr-space-4, 1rem); border-radius:var(--cr-radius-xs, 2px); display:grid; grid-template-columns:100px 1fr; gap:var(--cr-space-4, 1rem); align-items:start;">' +
-                CRComponents.renderBookCover({ title: b.title, author: b.author, genre: b.genre, cover: b.cover, fallback: !b.cover }) +
-                '<div>' +
-                  '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; flex-wrap:wrap; gap:0.5rem;">' +
-                    '<span class="cr-chip cr-chip--accent" style="font-weight:700;">' + b.recommendRate + '% of readers recommend</span>' +
-                    '<span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary);">' + b.chapterCount + ' chapters</span>' +
-                  '</div>' +
-                  '<h3 class="cr-h3" style="margin:0.25rem 0;"><a href="book.html?id=' + b.id + '">' + b.title + '</a></h3>' +
-                  '<p style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin:0 0 0.5rem 0;">by ' + b.author + ' &bull; ' + b.readingTime + '</p>' +
-                  '<p style="font-size:var(--cr-text-sm); color:var(--cr-text-secondary); margin:0 0 0.75rem 0;">' + b.description + '</p>' +
+              return '<article class="cr-recommendation-card">' +
+                CRComponents.renderBookCover({ title: b.title, author: b.author, genre: b.genre, bookId: b.id, cover: b.cover, fallback: !b.cover }) +
+                '<div class="cr-recommendation-card__copy">' +
+                  '<span class="cr-recommendation-card__meta">CURATED READING · ' + b.chapterCount + ' CHAPTERS</span>' +
+                  '<h3 class="cr-h3"><a href="book.html?id=' + encodeURIComponent(b.id) + '">' + b.title + '</a></h3>' +
+                  '<p class="cr-recommendation-card__author">by ' + b.author + ' &bull; ' + b.readingTime + '</p>' +
+                  '<p class="cr-recommendation-card__description">' + b.description + '</p>' +
                   '<a href="book.html?id=' + b.id + '" class="link-btn">Start Reading &rarr;</a>' +
                 '</div>' +
-              '</div>';
+              '</article>';
             }).join('') +
-          '</div>';
+          '</div>', scrollPosition);
           return;
         }
 
-        // Fetch comments pool from active chapters
-        var ch1 = CRData.getChapterContent('notes-from-underground', 1);
-        var ch2 = CRData.getChapterContent('notes-from-underground', 2);
-        var comments = (ch1 ? ch1.comments : []).concat(ch2 ? ch2.comments : []);
+        var groups = [];
+        var chapterCount = book ? book.chapterCount : 2;
 
-        if (currentView === 'thoughtful') {
-          comments.sort(function (a, b) {
-            var sumA = (a.reactions.madeMeThink || 0) + (a.reactions.excellentPoint || 0);
-            var sumB = (b.reactions.madeMeThink || 0) + (b.reactions.excellentPoint || 0);
-            return sumB - sumA;
-          });
+        for (var chapterNumber = 1; chapterNumber <= chapterCount; chapterNumber += 1) {
+          var chapterData = CRData.getChapterContent(bookId, chapterNumber);
+          if (!chapterData) continue;
+
+          if (chapterData.locked) {
+            groups.push(
+              '<section class="cr-discussion-lock" aria-label="Chapter ' + chapterNumber + ' discussion is locked">' +
+                '<div class="cr-discussion-lock__title">' +
+                  '<svg class="cr-lock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3"></path></svg>' +
+                  '<strong>Chapter ' + chapterNumber + ' discussion is locked</strong>' +
+                '</div>' +
+                '<p>Unlocks after Chapter ' + (chapterNumber - 1) + '.</p>' +
+                '<a href="chapter.html?book=' + bookId + '&chapter=' + (chapterNumber - 1) + '" class="cr-link">Continue reading Chapter ' + (chapterNumber - 1) + ' &rarr;</a>' +
+              '</section>'
+            );
+            break;
+          }
+
+          var chapterComments = (chapterData.comments || []).slice();
+          if (currentView === 'thoughtful') {
+            chapterComments.sort(function (a, b) {
+              var sumA = (a.reactions.madeMeThink || 0) + (a.reactions.excellentPoint || 0);
+              var sumB = (b.reactions.madeMeThink || 0) + (b.reactions.excellentPoint || 0);
+              return sumB - sumA;
+            });
+          }
+
+          var commentMarkup = chapterComments.length
+            ? chapterComments.map(function (comment) {
+                return '<div class="cr-discussion-card">' + CRComponents.renderComment(comment) + '</div>';
+              }).join('')
+            : '<p class="cr-discussion-empty">No reader notes in this chapter yet. Add the first thoughtful reflection from the chapter page.</p>';
+
+          groups.push(
+            '<section class="cr-discussion-chapter" data-discussion-chapter="' + chapterNumber + '">' +
+              '<header class="cr-discussion-chapter__header">' +
+                '<div><span class="cr-section-header__label">NOTES FROM UNDERGROUND</span><h2 class="cr-h2">Chapter ' + chapterNumber + '</h2></div>' +
+                '<div class="cr-discussion-chapter__actions"><span class="cr-unlocked-badge">Unlocked for your progress</span><a href="chapter.html?book=' + bookId + '&chapter=' + chapterNumber + '" class="cr-link">Open chapter &rarr;</a></div>' +
+              '</header>' +
+              '<div class="cr-discussion-chapter__posts">' + commentMarkup + '</div>' +
+            '</section>'
+          );
         }
 
-        container.innerHTML = '<div style="display:flex; flex-direction:column; gap:var(--cr-space-4, 1rem);">' +
-          comments.map(function (c) {
-            return '<div style="background:var(--cr-bg-surface); border:1px solid var(--cr-border-subtle); border-radius:var(--cr-radius-xs, 2px); padding:var(--cr-space-4, 1rem);">' +
-              '<div style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin-bottom:var(--cr-space-2, 0.5rem); display:flex; justify-content:space-between;">' +
-                '<span>Discussion on <strong>Notes from Underground</strong> &bull; Chapter ' + c.chapterNumber + '</span>' +
-                '<a href="chapter.html?book=notes-from-underground&chapter=' + c.chapterNumber + '" class="cr-link">Go to Chapter &rarr;</a>' +
-              '</div>' +
-              CRComponents.renderComment(c) +
-            '</div>';
-          }).join('') +
-        '</div>';
+        updateContainer(
+          groups.length
+            ? '<div class="cr-discussion-list">' + groups.join('') + '</div>'
+            : '<p class="cr-discussion-empty">No chapter discussions are available yet.</p>',
+          scrollPosition
+        );
 
-        // Wire reactions
         container.querySelectorAll('[data-reaction]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var reactionType = btn.getAttribute('data-reaction');
             var commentArticle = btn.closest('.cr-comment');
-            if (!commentArticle) return;
-            CRData.toggleReaction('notes-from-underground', 1, commentArticle.id, reactionType);
+            var chapterSection = btn.closest('[data-discussion-chapter]');
+            if (!commentArticle || !chapterSection) return;
+            var reactionChapter = Number(chapterSection.getAttribute('data-discussion-chapter'));
+            CRData.toggleReaction(bookId, reactionChapter, commentArticle.id, reactionType);
             renderView();
           });
         });
@@ -195,6 +276,7 @@
           tab.classList.add('is-active');
           tab.setAttribute('aria-selected', 'true');
           currentView = tab.getAttribute('data-view');
+          document.getElementById('mount-community-content').setAttribute('aria-labelledby', tab.id);
           renderView();
         });
       });

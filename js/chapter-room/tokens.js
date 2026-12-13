@@ -62,19 +62,6 @@
     getFontScale: getFontScale
   };
 
-  // 4. Mobile Drawer Manager
-  function initMobileMenu() {
-    const toggle = document.querySelector('#menuToggle') || document.querySelector('[data-cr-nav-toggle]');
-    const drawer = document.querySelector('#mobileMenu') || document.querySelector('[data-cr-mobile-drawer]');
-    if (!toggle || !drawer) return;
-
-    toggle.addEventListener('click', () => {
-      const isOpen = drawer.classList.toggle('active');
-      toggle.classList.toggle('active');
-      toggle.setAttribute('aria-expanded', isOpen);
-    });
-  }
-
   // 5. Spoiler Reveal Interactivity
   function initSpoilerReveals() {
     document.addEventListener('click', (e) => {
@@ -94,26 +81,93 @@
       const btn = e.target.closest('.cr-reaction-btn');
       if (!btn) return;
       const isReacted = btn.classList.toggle('is-reacted');
-      const countEl = btn.querySelector('.cr-reaction-btn__count');
-      if (countEl) {
-        let count = parseInt(countEl.textContent, 10) || 0;
-        count = isReacted ? count + 1 : Math.max(0, count - 1);
-        countEl.textContent = count;
-      }
       btn.setAttribute('aria-pressed', isReacted);
     });
+  }
+
+  function initChristmasSnow() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('nebula-snow')) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'nebula-snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    Object.assign(canvas.style, {
+      position: 'fixed',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      pointerEvents: 'none',
+      zIndex: '9998'
+    });
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 640 ? 18 : width < 1024 ? 32 : 48;
+      flakes = Array.from({ length: count }, function () {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.8 + Math.random() * (width < 640 ? 1.2 : 1.8),
+          speed: 0.18 + Math.random() * 0.48,
+          drift: -0.12 + Math.random() * 0.24,
+          phase: Math.random() * Math.PI * 2,
+          opacity: 0.18 + Math.random() * 0.42
+        };
+      });
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach(function (flake) {
+        flake.y += flake.speed;
+        flake.x += flake.drift + Math.sin(time * 0.00045 + flake.phase) * 0.12;
+        if (flake.y > height + 4) {
+          flake.y = -4;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width + 4) flake.x = -4;
+        if (flake.x < -4) flake.x = width + 4;
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + flake.opacity + ')';
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    requestAnimationFrame(draw);
   }
 
   // Initialize on DOM load
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(getPreferredTheme());
     applyFontScale(0);
-    initMobileMenu();
     initSpoilerReveals();
     initReactions();
+    initChristmasSnow();
 
-    document.querySelectorAll('[data-cr-theme-toggle]').forEach(btn => {
-      btn.addEventListener('click', toggleTheme);
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-cr-theme-toggle]');
+      if (button) toggleTheme();
     });
   });
 

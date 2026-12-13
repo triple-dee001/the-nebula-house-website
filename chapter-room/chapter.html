@@ -16,7 +16,7 @@
   <meta name="description" content="Read and reflect on chapters with sequential unlocking, spoiler-protected discussion, and guilt-free pacing.">
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/chapter-room.css">
+  <link rel="stylesheet" href="../css/chapter-room.css?v=20261212.7">
 </head>
 <body class="cr-page" data-cr-theme="dark">
 
@@ -151,7 +151,9 @@
 
         <!-- Share a Thought Composer -->
         <div class="cr-chapter-aside__composer">
-          <textarea id="comment-input" class="cr-chapter-aside__textarea" placeholder="Share your reflection or question on this chapter..." aria-label="Share thought"></textarea>
+          <textarea id="comment-input" class="cr-chapter-aside__textarea" placeholder="Share your reflection or question on this chapter..." aria-label="Share thought" aria-describedby="comment-guidance" maxlength="1500"></textarea>
+          <p id="comment-guidance" class="cr-comment-guidance">Add a specific reflection of at least 40 characters. A question is a good place to start.</p>
+          <p id="comment-validation" class="cr-comment-validation" role="alert" hidden></p>
           
           <div style="margin:var(--cr-space-2, 0.5rem) 0; display:flex; align-items:center; gap:0.4rem;">
             <input type="checkbox" id="spoiler-checkbox" style="cursor:pointer;">
@@ -179,7 +181,7 @@
       <button type="button" class="btn btn--sm" id="mobile-complete-btn" style="flex:1;">
         <span>Mark Complete</span>
       </button>
-      <a href="#discussion" class="btn btn--outline btn--sm" style="flex:1;">
+      <a href="#comment-input" class="btn btn--outline btn--sm" style="flex:1;">
         <span>Thoughts</span>
       </a>
     </div>
@@ -196,9 +198,9 @@
   <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/chapter-room-config.js"></script>
-  <script src="../js/chapter-room/tokens.js"></script>
-  <script src="../js/chapter-room/data.js"></script>
-  <script src="../js/chapter-room/components.js"></script>
+  <script src="../js/chapter-room/tokens.js?v=20261212.4"></script>
+  <script src="../js/chapter-room/data.js?v=20261212.4"></script>
+  <script src="../js/chapter-room/components.js?v=20261212.4"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('mount-nav').innerHTML = CRComponents.renderNav('explore', { rootPath: '../', crPath: '' });
@@ -442,13 +444,23 @@
       document.getElementById('post-comment-btn').addEventListener('click', function () {
         var input = document.getElementById('comment-input');
         var text = (input.value || '').trim();
-        if (!text) return;
+        var validation = document.getElementById('comment-validation');
+        if (text.length < 40) {
+          validation.textContent = text
+            ? 'Please add a little more detail before posting (at least 40 characters).'
+            : 'Write a reflection or question before posting.';
+          validation.hidden = false;
+          input.focus();
+          return;
+        }
 
         var isSpoiler = spoilerCheck.checked;
         var summary = (document.getElementById('spoiler-summary-input').value || '').trim();
 
         CRData.addComment(book.id, chapterNum, text, isSpoiler, summary);
         input.value = '';
+        validation.hidden = true;
+        validation.textContent = '';
         spoilerCheck.checked = false;
         spoilerSummaryWrap.style.display = 'none';
         renderComments();
