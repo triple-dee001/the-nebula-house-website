@@ -240,16 +240,17 @@ body {
 }
 
 .navbar__logo-img {
-  height: 112px;
-  margin-top: -16px;
-  margin-bottom: -16px;
+  height: 148px;
+  width: auto;
+  margin-top: -34px;
+  margin-bottom: -34px;
   transition: height var(--nh-dur-base) var(--nh-ease-out), opacity var(--nh-dur-fast) ease;
 }
 
 .navbar.scrolled .navbar__logo-img {
-  height: 90px;
-  margin-top: -12px;
-  margin-bottom: -12px;
+  height: 116px;
+  margin-top: -20px;
+  margin-bottom: -20px;
 }
 
 .navbar__account,
@@ -350,9 +351,9 @@ body {
   }
   .navbar__logo-img,
   .navbar.scrolled .navbar__logo-img {
-    height: 64px;
-    margin-top: -6px;
-    margin-bottom: -6px;
+    height: 88px;
+    margin-top: -10px;
+    margin-bottom: -10px;
   }
   .navbar__links {
     display: none;

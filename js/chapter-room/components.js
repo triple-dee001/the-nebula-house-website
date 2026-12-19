@@ -52,8 +52,7 @@ window.CRComponents = (function () {
         '<div class="navbar__inner">' +
           '<div class="navbar__logo">' +
             '<a href="' + rootPath + 'index.html">' +
-              '<img src="' + rootPath + 'assets/images/room-icon.png" alt="" class="navbar__logo-img">' +
-              '<span class="navbar__logo-text">The Nebula House</span>' +
+              '<img src="' + rootPath + 'assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img">' +
             '</a>' +
           '</div>' +
           '<div class="navbar__links">' +

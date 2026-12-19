@@ -3062,10 +3062,10 @@ body[data-cr-theme="cream"] .navbar__logo-text {
 
 @media (max-width: 380px) {
   .navbar__logo-img {
-    width: 56px;
-    height: 56px;
-    margin-top: -4px;
-    margin-bottom: -4px;
+    height: 84px;
+    width: auto;
+    margin-top: -10px;
+    margin-bottom: -10px;
   }
 
   .navbar__logo-text {
