@@ -60,7 +60,7 @@ window.CRComponents = (function () {
             '<a href="' + rootPath + 'index.html" class="navbar__link">Home</a>' +
             '<a href="' + rootPath + 'about.html" class="navbar__link">About</a>' +
             '<div class="navbar__dropdown">' +
-              '<span class="navbar__link navbar__dropdown-trigger">My Rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>' +
+              '<span class="navbar__link navbar__dropdown-trigger">The Rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>' +
               '<div class="navbar__dropdown-menu">' +
                 '<a href="' + crPath + 'index.html" class="navbar__dropdown-item">The Chapter Room</a>' +
                 '<a href="' + rootPath + 'the-writers-room.html" class="navbar__dropdown-item">The Writer\'s Room</a>' +
@@ -71,7 +71,7 @@ window.CRComponents = (function () {
             '</div>' +
           '</div>' +
           '<div class="navbar__actions-group" style="display:flex; align-items:center; gap:0.75rem;">' +
-            '<a href="' + crPath + 'profile.html" class="navbar__account" id="nav-account-icon" title="Reader Account" aria-label="Reader Account">' +
+            '<a href="#" role="button" class="navbar__account" id="nav-account-icon" title="Log in or sign up" aria-label="Log in or sign up">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>' +
             '</a>' +
             '<button type="button" class="navbar__toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>' +

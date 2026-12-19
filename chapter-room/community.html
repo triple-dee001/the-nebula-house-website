@@ -159,6 +159,27 @@
         var scrollPosition = window.scrollY;
 
         if (currentView === 'readers') {
+          var isLoggedIn = typeof getToken === 'function' && !!getToken();
+          if (!isLoggedIn) {
+            updateContainer(
+              '<div class="cr-component-box" style="text-align:center; padding:var(--cr-space-10, 2.5rem) var(--cr-space-6, 1.5rem); background:var(--cr-bg-surface); border:1px solid var(--cr-border-subtle); border-radius:2px;">' +
+                '<span class="cr-section-header__label" style="display:block; margin-bottom:0.5rem;">MEMBERS ONLY</span>' +
+                '<h2 class="cr-h2" style="margin:0 0 0.75rem 0;">Log in to view the readers directory</h2>' +
+                '<p style="color:var(--cr-text-secondary); max-width:460px; margin:0 auto 1.5rem auto; font-size:var(--cr-text-sm); line-height:1.6;">Reader profiles and reading histories are private to signed-in members of The Chapter Room.</p>' +
+                '<button type="button" class="btn" id="readers-login-btn"><span>Log In or Sign Up</span> <span class="arrow">&rarr;</span></button>' +
+              '</div>',
+              scrollPosition
+            );
+            var loginBtn = document.getElementById('readers-login-btn');
+            if (loginBtn) {
+              loginBtn.addEventListener('click', function () {
+                if (typeof openAuthModal === 'function') openAuthModal();
+                else window.location.href = '../index.html';
+              });
+            }
+            return;
+          }
+
           var readers = CRData.getAllReaders();
           updateContainer(
             '<aside class="cr-sample-notice" aria-label="Sample reader profiles">' +
@@ -231,7 +252,8 @@
 
           var commentMarkup = chapterComments.length
             ? chapterComments.map(function (comment) {
-                return '<div class="cr-discussion-card">' + CRComponents.renderComment(comment) + '</div>';
+                var enriched = Object.assign({}, comment, { bookId: bookId, chapterNumber: chapterNumber });
+                return '<div class="cr-discussion-card">' + CRComponents.renderComment(enriched) + '</div>';
               }).join('')
             : '<p class="cr-discussion-empty">No reader notes in this chapter yet. Add the first thoughtful reflection from the chapter page.</p>';
 

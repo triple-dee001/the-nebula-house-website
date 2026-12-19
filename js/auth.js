@@ -52,8 +52,17 @@ function updateNavbarAuth(user) {
 
   } else {
     icon.href = '#';
+    icon.setAttribute('role', 'button');
+    icon.setAttribute('aria-label', 'Log in or sign up');
+    icon.setAttribute('title', 'Log in or sign up');
     icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
     icon.onclick = (e) => { e.preventDefault(); openAuthModal(); };
+    icon.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openAuthModal();
+      }
+    };
 
     // Remove Notification Bell
     const bell = document.getElementById('nav-bell-icon');
@@ -680,3 +689,25 @@ function showWriterUpgradeModal() {
     }
   };
 }
+
+// ─── ENSURE NAVBAR AUTH BINDS ON DYNAMIC OR STATIC HEADERS ──
+function syncNavbarAuthFromStorage() {
+  if (typeof getToken === 'function' && getToken() && typeof getStoredUser === 'function') {
+    updateNavbarAuth(getStoredUser());
+  } else {
+    updateNavbarAuth(null);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  syncNavbarAuthFromStorage();
+  const mountNav = document.getElementById('mount-nav');
+  if (mountNav && typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(() => {
+      if (document.getElementById('nav-account-icon')) {
+        syncNavbarAuthFromStorage();
+      }
+    });
+    obs.observe(mountNav, { childList: true });
+  }
+});

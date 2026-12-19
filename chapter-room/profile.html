@@ -32,15 +32,15 @@
         
         <div style="display:flex; align-items:center; gap:1.25rem;">
           <div style="width:72px; height:72px; border-radius:50%; background:var(--cr-bg-card); border:1px solid var(--cr-border-subtle); display:flex; align-items:center; justify-content:center; font-family:var(--cr-font-display); font-size:2rem; font-weight:700; color:var(--cr-text-primary);" id="profile-avatar">
-            K
+            &mdash;
           </div>
           <div>
-            <h1 class="cr-h2" id="profile-name" style="margin:0 0 0.25rem 0;">Kelechi</h1>
+            <h1 class="cr-h2" id="profile-name" style="margin:0 0 0.25rem 0;">Reader Profile</h1>
             <p style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin:0;" id="profile-joined">
-              Reading since 2025 &bull; Chapter Room Member
+              Chapter Room Member
             </p>
             <p style="font-size:var(--cr-text-sm); color:var(--cr-text-secondary); margin:0.5rem 0 0 0;" id="profile-bio">
-              Reading philosophy and Russian literature to figure out how we ought to live.
+              Loading profile...
             </p>
           </div>
         </div>
@@ -57,15 +57,15 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:1rem; margin-top:var(--cr-space-6, 1.5rem); border-top:1px solid var(--cr-border-subtle); padding-top:var(--cr-space-6, 1.5rem); text-align:center;">
         <div>
           <span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); text-transform:uppercase; letter-spacing:0.05em; display:block;">Books Completed</span>
-          <strong style="font-size:1.75rem; color:var(--cr-text-primary); font-family:var(--cr-font-display);" id="stat-completed">17</strong>
+          <strong style="font-size:1.75rem; color:var(--cr-text-primary); font-family:var(--cr-font-display);" id="stat-completed">&mdash;</strong>
         </div>
         <div>
           <span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); text-transform:uppercase; letter-spacing:0.05em; display:block;">Wishlist</span>
-          <strong style="font-size:1.75rem; color:var(--cr-text-primary); font-family:var(--cr-font-display);" id="stat-wishlist">12</strong>
+          <strong style="font-size:1.75rem; color:var(--cr-text-primary); font-family:var(--cr-font-display);" id="stat-wishlist">&mdash;</strong>
         </div>
         <div>
           <span style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); text-transform:uppercase; letter-spacing:0.05em; display:block;">Days Read (Month)</span>
-          <strong style="font-size:1.75rem; color:var(--cr-text-primary); font-family:var(--cr-font-display);">12</strong>
+          <strong style="font-size:1.75rem; color:var(--cr-text-primary); font-family:var(--cr-font-display);">&mdash;</strong>
         </div>
       </div>
 
@@ -82,8 +82,8 @@
       <span class="cr-section-header__label" style="display:block; margin-bottom:0.25rem;">CURRENTLY READING</span>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
-          <h3 class="cr-h3" style="margin:0 0 0.25rem 0;" id="current-book-title">Notes from Underground</h3>
-          <p style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin:0;" id="current-book-ch">Chapter 4 of 6 (66% completed)</p>
+          <h3 class="cr-h3" style="margin:0 0 0.25rem 0;" id="current-book-title">&mdash;</h3>
+          <p style="font-size:var(--cr-text-xs); color:var(--cr-text-secondary); margin:0;" id="current-book-ch">Loading reading progress...</p>
         </div>
         <div>
           <a href="#" id="continue-reading-link" class="btn btn--sm">
@@ -132,6 +132,26 @@
       document.getElementById('mount-nav').innerHTML = CRComponents.renderNav('profile', { rootPath: '../', crPath: '' });
       document.getElementById('mount-tabbar').innerHTML = CRComponents.renderTabBar('community', { crPath: '' });
       document.getElementById('mount-footer').innerHTML = CRComponents.renderFooter({ rootPath: '../', crPath: '' });
+
+      var isLoggedIn = typeof getToken === 'function' && !!getToken();
+      if (!isLoggedIn) {
+        var mainEl = document.getElementById('main-content');
+        mainEl.innerHTML =
+          '<section class="cr-component-box" style="background:var(--cr-bg-surface); border:1px solid var(--cr-border-subtle); border-radius:2px; padding:var(--cr-space-10, 2.5rem) var(--cr-space-6, 1.5rem); text-align:center;">' +
+            '<span class="cr-section-header__label" style="display:block; margin-bottom:0.5rem;">MEMBERS ONLY</span>' +
+            '<h1 class="cr-h2" style="margin:0 0 0.75rem 0;">Log in to view reader profiles</h1>' +
+            '<p style="font-size:var(--cr-text-sm); color:var(--cr-text-secondary); max-width:460px; margin:0 auto 1.5rem auto; line-height:1.6;">Reader profiles, reading progress, and activity timelines are only visible to signed-in members.</p>' +
+            '<button type="button" class="btn" id="profile-login-btn"><span>Log In or Sign Up</span> <span class="arrow">&rarr;</span></button>' +
+          '</section>';
+        var loginBtn = document.getElementById('profile-login-btn');
+        if (loginBtn) {
+          loginBtn.addEventListener('click', function () {
+            if (typeof openAuthModal === 'function') openAuthModal();
+            else window.location.href = '../index.html';
+          });
+        }
+        return;
+      }
 
       var params = new URLSearchParams(window.location.search);
       var userId = params.get('user');

@@ -88,6 +88,7 @@
   function initChristmasSnow() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (document.getElementById('nebula-snow')) return;
+    if (window.location.pathname.indexOf('chapter.html') !== -1) return;
 
     const canvas = document.createElement('canvas');
     canvas.id = 'nebula-snow';
@@ -98,7 +99,7 @@
       width: '100%',
       height: '100%',
       pointerEvents: 'none',
-      zIndex: '9998'
+      zIndex: '0'
     });
     document.body.appendChild(canvas);
 

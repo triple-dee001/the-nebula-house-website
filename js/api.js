@@ -47,7 +47,25 @@ async function apiRequest(path, options = {}) {
     ? path 
     : (path.includes('?') ? `${path}&_t=${Date.now()}` : `${path}?_t=${Date.now()}`);
 
-  const res = await fetch(`${API_BASE}${urlPath}`, { ...options, headers });
+  const timeoutMs = options.timeoutMs || 15000;
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${urlPath}`, {
+      ...options,
+      headers,
+      ...(controller && !options.signal ? { signal: controller.signal } : {})
+    });
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      throw new Error('Request timed out. Please try again.');
+    }
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);

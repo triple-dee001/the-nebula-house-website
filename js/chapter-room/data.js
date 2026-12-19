@@ -1381,11 +1381,11 @@ window.CRData = (function () {
     var percent = Math.round((currentCh / totalCh) * 100);
 
     return {
-      id: user ? (user.id || 'me') : 'me',
-      name: (user && (user.displayName || user.name)) ? (user.displayName || user.name) : 'Kelechi',
-      email: (user && user.email) ? user.email : 'kelechi@nebula.house',
+      id: user ? (user.id || 'me') : 'guest',
+      name: (user && (user.displayName || user.name)) ? (user.displayName || user.name) : 'Guest Reader',
+      email: '',
       joinedYear: 2025,
-      avatar: (user && user.displayName) ? user.displayName.charAt(0).toUpperCase() : 'K',
+      avatar: (user && (user.displayName || user.name)) ? (user.displayName || user.name).charAt(0).toUpperCase() : 'G',
       bio: 'Lifelong reader discovering ideas through The Chapter Room.',
       currentlyReading: {
         bookId: currentlyReadingBook ? currentlyReadingBook.id : 'notes-from-underground',

@@ -203,40 +203,52 @@ document.addEventListener('click', () => {
 });
 
 // ─── FEED TAB ────────────────────────────────
-async function loadFeed(tag = '') {
+function renderFeedSkeletons(count = 3) {
+  return Array.from({ length: count }).map(() => `
+    <div class="wr-article wr-skeleton-card" aria-hidden="true" style="opacity:0.55; pointer-events:none;">
+      <div style="flex:1; min-width:0;">
+        <div style="height:14px; width:140px; background:rgba(255,255,255,0.08); border-radius:4px; margin-bottom:0.75rem;"></div>
+        <div style="height:20px; width:75%; background:rgba(255,255,255,0.12); border-radius:4px; margin-bottom:0.5rem;"></div>
+        <div style="height:14px; width:90%; background:rgba(255,255,255,0.07); border-radius:4px; margin-bottom:0.35rem;"></div>
+        <div style="height:14px; width:60%; background:rgba(255,255,255,0.07); border-radius:4px;"></div>
+      </div>
+      <div style="flex-shrink:0; width:140px; height:100px; border-radius:6px; background:rgba(255,255,255,0.06);"></div>
+    </div>
+  `).join('');
+}
+
+async function loadFeed(tag = '', page = 1, append = false) {
   const feed = document.getElementById('wr-feed');
   const empty = document.getElementById('wr-empty-state');
   if (!feed) return;
 
-  // Visual loading feedback
+  const PAGE_SIZE = 8;
   if (empty) empty.style.display = 'none';
-  if (!feed.children.length || !feed.innerHTML.trim() || feed.querySelector('.wr-empty-feed-loading')) {
-    feed.innerHTML = `
-      <div class="wr-empty-feed-loading" style="text-align: center; padding: 4rem 1rem; color: var(--text-muted); font-family: var(--font-secondary);">
-        <div style="font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; color: #fff;">Loading Feed...</div>
-        <div style="font-size: 0.85rem; opacity: 0.6;">Fetching stories from the Nebula community</div>
-      </div>
-    `;
+
+  const oldLoadMore = document.getElementById('wr-load-more-wrap');
+  if (oldLoadMore) oldLoadMore.remove();
+
+  if (!append) {
+    feed.innerHTML = renderFeedSkeletons(3);
   } else {
-    feed.style.opacity = '0.4';
-    feed.style.transition = 'opacity 0.15s ease';
+    feed.style.opacity = '0.7';
   }
 
   try {
-    const data = await nebulaGetPosts(1, 15, tag);
+    const data = await nebulaGetPosts(page, PAGE_SIZE, tag);
     feed.style.opacity = '1';
     const posts = data.posts || [];
     const user = getCurrentUser();
     const userIsAdmin = user && (user.role === 'ADMIN' || user.role === 'SUPER_ADMIN');
 
-    if (posts.length === 0) {
+    if (!append && posts.length === 0) {
       feed.innerHTML = '';
       if (empty) empty.style.display = 'block';
       return;
     }
     if (empty) empty.style.display = 'none';
 
-    feed.innerHTML = posts.map((p, idx) => {
+    const html = posts.map((p, idx) => {
       const initial = (p.author?.name || 'A')[0].toUpperCase();
       const date = new Date(p.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       const wordCount = (p.excerpt || '').split(/\s+/).length * 10;
@@ -267,7 +279,7 @@ async function loadFeed(tag = '') {
           <div style="flex:1; min-width:0;">
             <div class="wr-article__meta">
               <div class="wr-article__avatar">
-                ${p.author?.photo ? `<img src="${p.author.photo.startsWith('http') || p.author.photo.startsWith('data:') ? p.author.photo : 'https://the-nebula-house-backend.onrender.com' + p.author.photo}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;">` : `<div style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">${initial}</div>`}
+                ${p.author?.photo ? `<img src="${p.author.photo.startsWith('http') || p.author.photo.startsWith('data:') ? p.author.photo : 'https://the-nebula-house-backend.onrender.com' + p.author.photo}" alt="" loading="lazy" style="width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;">` : `<div style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">${initial}</div>`}
               </div>
               <span style="cursor:pointer; position:relative; z-index:2; font-weight:500;" onclick="event.preventDefault(); event.stopPropagation(); window.location.href='${authorUrl}';">${escapeHtml(p.author?.name || 'Anonymous')}</span>
               <span>·</span>
@@ -327,18 +339,43 @@ async function loadFeed(tag = '') {
           </div>
 
           <div style="flex-shrink:0;width:140px;height:100px;border-radius:6px;overflow:hidden;background:#111;">
-            <img src="${coverSrc}" alt="${escapeHtml(p.title)}" style="width:100%;height:100%;object-fit:${p.coverImage ? 'cover' : 'contain'};padding:${p.coverImage ? '0' : '20px'};box-sizing:border-box;opacity:${p.coverImage ? '1' : '0.4'};" onerror="this.src='assets/images/room-icon.png';this.style.objectFit='contain';this.style.padding='20px';this.style.opacity='0.4';">
+            <img src="${coverSrc}" alt="${escapeHtml(p.title)}" loading="lazy" style="width:100%;height:100%;object-fit:${p.coverImage ? 'cover' : 'contain'};padding:${p.coverImage ? '0' : '20px'};box-sizing:border-box;opacity:${p.coverImage ? '1' : '0.4'};" onerror="this.src='assets/images/room-icon.png';this.style.objectFit='contain';this.style.padding='20px';this.style.opacity='0.4';">
           </div>
         </a>
       `;
     }).join('');
 
+    if (append) {
+      feed.insertAdjacentHTML('beforeend', html);
+    } else {
+      feed.innerHTML = html;
+    }
+
+    if (posts.length === PAGE_SIZE) {
+      const moreWrap = document.createElement('div');
+      moreWrap.id = 'wr-load-more-wrap';
+      moreWrap.style.cssText = 'text-align:center; padding:1.5rem 0;';
+      moreWrap.innerHTML = `<button type="button" class="wr-header__write-btn" id="wr-load-more-btn">Load more stories</button>`;
+      feed.after(moreWrap);
+      document.getElementById('wr-load-more-btn').addEventListener('click', () => {
+        loadFeed(tag, page + 1, true);
+      });
+    }
+
   } catch (err) {
     feed.style.opacity = '1';
     console.error('Feed load error:', err);
-    if (empty) {
-      empty.style.display = 'block';
-      empty.textContent = 'Could not load feed stories. Please try again.';
+    if (empty) empty.style.display = 'none';
+    if (!append) {
+      feed.innerHTML = `
+        <div class="wr-error-box" style="text-align:center; padding:3rem 1.5rem; border:1px solid rgba(255,255,255,0.12); border-radius:6px; background:rgba(255,255,255,0.02);">
+          <div style="color:#fff; font-weight:600; margin-bottom:0.4rem;">Couldn't load stories</div>
+          <div style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.25rem;">${escapeHtml(err.message || 'Please check your connection and try again.')}</div>
+          <button type="button" class="wr-header__write-btn" id="wr-feed-retry-btn">Try Again</button>
+        </div>
+      `;
+      const retryBtn = document.getElementById('wr-feed-retry-btn');
+      if (retryBtn) retryBtn.addEventListener('click', () => loadFeed(tag, 1, false));
     }
   }
 }
@@ -401,7 +438,7 @@ async function loadChallengesTab() {
             <div style="flex:1;">
               <div class="wr-article__meta">
                 <div class="wr-article__avatar">
-                  ${p.author?.photo ? `<img src="${p.author.photo.startsWith('http') ? p.author.photo : 'https://the-nebula-house-backend.onrender.com' + p.author.photo}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;">` : initial}
+                  ${p.author?.photo ? `<img src="${p.author.photo.startsWith('http') ? p.author.photo : 'https://the-nebula-house-backend.onrender.com' + p.author.photo}" alt="" loading="lazy" style="width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;">` : initial}
                 </div>
                 <span style="cursor:pointer;" onclick="window.location.href='${p.author?.slug ? 'writer.html?slug=' + p.author.slug : 'writer.html?id=' + p.author?.id}'">${p.author?.name || 'Anonymous'}</span>
               </div>
@@ -563,6 +600,13 @@ function escapeHtml(str) {
   return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+let _writersCache = null;
+async function getWritersCached() {
+  if (_writersCache) return _writersCache;
+  _writersCache = await nebulaGetWriters();
+  return _writersCache;
+}
+
 async function loadWritersTab() {
   const grid = document.getElementById('writers-list-grid');
   const empty = document.getElementById('writers-empty');
@@ -572,7 +616,7 @@ async function loadWritersTab() {
   empty.style.display = 'none';
 
   try {
-    const writers = await nebulaGetWriters();
+    const writers = await getWritersCached();
     if (!writers || writers.length === 0) {
       grid.innerHTML = '';
       empty.style.display = 'block';
@@ -617,8 +661,12 @@ async function loadWritersTab() {
     }).join('');
 
   } catch (err) {
-    grid.innerHTML = '';
-    grid.innerHTML = `<div style="text-align:center; padding:2rem; width:100%; color:#e55;">Error loading directory: ${err.message}</div>`;
+    grid.innerHTML = `
+      <div style="text-align:center; padding:2rem; width:100%; color:#e55;">
+        <div style="margin-bottom:0.75rem;">Couldn't load writers directory: ${escapeHtml(err.message)}</div>
+        <button type="button" class="wr-header__write-btn" onclick="loadWritersTab()">Try Again</button>
+      </div>
+    `;
   }
 }
 
@@ -627,7 +675,7 @@ async function loadFeaturedWritersSidebar() {
   const sidebarWriters = document.getElementById('featured-writers-sidebar');
   if (sidebarWriters) {
     try {
-      const writers = await nebulaGetWriters();
+      const writers = await getWritersCached();
       const featured = writers.filter(w => w._count?.posts > 0).sort((a, b) => (b._count?.posts || 0) - (a._count?.posts || 0)).slice(0, 3);
       if (featured.length > 0) {
         sidebarWriters.innerHTML = featured.map(w => {
@@ -652,6 +700,7 @@ async function loadFeaturedWritersSidebar() {
       }
     } catch (e) {
       console.error('Error loading featured writers sidebar:', e);
+      sidebarWriters.innerHTML = '<div style="font-size:0.85rem; color:var(--text-muted);">Featured writers unavailable right now.</div>';
     }
   }
 }

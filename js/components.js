@@ -6,7 +6,7 @@
 // ─── ANNOUNCEMENT BANNER CONFIG ──────────────
 // Edit this object to change the announcement
 const ANNOUNCEMENT = {
-  active: true,
+  active: false,
   text: 'The Nebula House Christmas Reading',
   link: 'chapter-room/index.html',
   linkText: 'Read Together This Season',
@@ -161,7 +161,7 @@ function injectChristmasSnow() {
     width: '100%',
     height: '100%',
     pointerEvents: 'none',
-    zIndex: '9998'
+    zIndex: '0'
   });
   document.body.appendChild(canvas);
 

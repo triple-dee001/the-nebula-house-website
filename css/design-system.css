@@ -574,6 +574,30 @@ body {
   min-height: 100%;
 }
 
+@media (min-width: 641px) {
+  .room-card--featured {
+    grid-column: span 2;
+  }
+}
+
+.newsletter__submit-row {
+  display: flex;
+  gap: var(--nh-space-2);
+  align-items: stretch;
+  width: 100%;
+}
+
+.newsletter__submit-row .newsletter__input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .newsletter__submit-row {
+    flex-direction: column;
+  }
+}
+
 .room-card__icon {
   width: 52px;
   height: 52px;

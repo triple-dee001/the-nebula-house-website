@@ -16,6 +16,7 @@
   <title>The Writer's Room | The Nebula House</title>
   <meta name="description" content="Read and publish essays, stories, and ideas. The Writer's Room is the creative pulse of The Nebula House community.">
   <link rel="stylesheet" href="css/styles.css?v=20260819">
+  <link rel="stylesheet" href="css/design-system.css?v=20261210.1">
   <style>
     /* ─── Medium-style Writer's Room ─── */
     .wr-header {
@@ -135,7 +136,13 @@
     .wr-article__delete:hover { background: rgba(220,50,50,0.15); border-color: #e55; }
 
     /* Tabs navigation for feed, challenges, mentorship */
-    .wr-tabs { display: flex; gap: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .wr-tabs { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    @media (max-width: 640px) {
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+      .data-table tr { border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.75rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.02); }
+      .data-table td { padding: 0.35rem 0 !important; border: none !important; }
+    }
     .wr-tab { color: var(--text-muted); text-decoration: none; font-family: var(--font-secondary); font-weight: 600; font-size: 0.95rem; padding-bottom: 0.6rem; border-bottom: 2px solid transparent; transition: all 0.2s; }
     .wr-tab:hover, .wr-tab.active { color: #fff; }
     .wr-tab.active { border-color: #fff; }
@@ -273,14 +280,14 @@
   <!-- ===== NAVIGATION ===== -->
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
-      <div class="navbar__logo"><a href="index.html"><img src="assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img"></a></div>
+      <div class="navbar__logo"><a href="index.html"><img src="assets/images/room-icon.png" alt="" class="navbar__logo-img"><span class="navbar__logo-text">The Nebula House</span></a></div>
       <div class="navbar__links">
         <a href="index.html" class="navbar__link">Home</a>
         <a href="about.html" class="navbar__link">About</a>
         <div class="navbar__dropdown">
-          <span class="navbar__link navbar__dropdown-trigger">My Rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+          <span class="navbar__link navbar__dropdown-trigger">The Rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
           <div class="navbar__dropdown-menu">
-            <a href="the-chapter-room.html" class="navbar__dropdown-item">The Chapter Room</a>
+            <a href="chapter-room/index.html" class="navbar__dropdown-item">The Chapter Room</a>
             
             <a href="the-writers-room.html" class="navbar__dropdown-item">The Writer's Room</a>
             <a href="the-publishing-room.html" class="navbar__dropdown-item">The Publishing Room</a>
@@ -301,7 +308,7 @@
     <a href="index.html" class="mobile-menu__link">Home</a>
     <a href="about.html" class="mobile-menu__link">About</a>
     <div class="mobile-menu__divider"></div>
-    <a href="the-chapter-room.html" class="mobile-menu__link">The Chapter Room</a>
+    <a href="chapter-room/index.html" class="mobile-menu__link">The Chapter Room</a>
     
     <a href="the-writers-room.html" class="mobile-menu__link">The Writer's Room</a>
     <a href="the-publishing-room.html" class="mobile-menu__link">The Publishing Room</a>
@@ -331,11 +338,11 @@
         <!-- Main Content Area with Tabs -->
         <div>
           <!-- Tab Headers -->
-          <div class="wr-tabs">
-            <a href="#" class="wr-tab active" data-tab="feed">Community Feed</a>
-            <a href="#" class="wr-tab" data-tab="writers">Writers Directory</a>
-            <a href="#" class="wr-tab" data-tab="challenges">Monthly Challenges</a>
-            <a href="#" class="wr-tab" data-tab="mentorship">Author Mentorship</a>
+          <div class="wr-tabs" role="tablist" aria-label="Writer's Room sections">
+            <a href="#" class="wr-tab active" data-tab="feed" role="tab" aria-selected="true">Community Feed</a>
+            <a href="#" class="wr-tab" data-tab="writers" role="tab" aria-selected="false">Writers Directory</a>
+            <a href="#" class="wr-tab" data-tab="challenges" role="tab" aria-selected="false">Monthly Challenges</a>
+            <a href="#" class="wr-tab" data-tab="mentorship" role="tab" aria-selected="false">Author Mentorship</a>
           </div>
 
           <!-- Feed Container -->
@@ -460,7 +467,7 @@
         </div>
         <div class="footer__rooms">
           <h4 class="footer__heading">Rooms</h4>
-          <a href="the-chapter-room.html" class="footer__link">The Chapter Room</a>
+          <a href="chapter-room/index.html" class="footer__link">The Chapter Room</a>
           <a href="the-writers-room.html" class="footer__link">The Writer's Room</a>
           <a href="how-to-become-a-writer.html" class="footer__link" style="color:#bb86fc; font-weight:600;">Become a Writer</a>
           <a href="the-nebula-academy.html" class="footer__link">The Nebula Academy</a>
@@ -500,6 +507,7 @@
   <script src="js/auth.js?v=20260819"></script>
   <script src="js/components.js?v=20260819"></script>
   <script src="js/main.js?v=20260819"></script>
+  <script src="js/motion.js?v=20261210.1"></script>
   <script src="js/writers-room.js?v=20260819"></script>
 </body>
 </html>

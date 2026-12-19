@@ -54,6 +54,9 @@
       <!-- 1. LEFT COLUMN: STICKY CHAPTER NAVIGATOR -->
       <aside class="cr-chapter-nav" aria-label="Chapter Navigator">
         <h3 class="cr-chapter-nav__title" id="nav-book-title">Chapters</h3>
+        <p style="font-size:0.75rem; color:var(--cr-text-secondary); margin:0 0 0.75rem 0; line-height:1.4;">
+          Chapters unlock sequentially as you mark each one complete.
+        </p>
         <nav>
           <ul class="cr-chapter-nav__list" id="mount-nav-chapters"></ul>
         </nav>
@@ -90,9 +93,6 @@
             <div style="display:flex; align-items:center; gap:0.4rem;">
               <button type="button" class="cr-theme-btn" id="font-dec-btn" aria-label="Decrease reading font size" title="Decrease font size" style="font-size:0.7rem; padding:0.2rem 0.5rem;">A&minus;</button>
               <button type="button" class="cr-theme-btn" id="font-inc-btn" aria-label="Increase reading font size" title="Increase font size" style="font-size:0.7rem; padding:0.2rem 0.5rem;">A+</button>
-              <button type="button" class="cr-theme-btn" data-cr-theme-toggle style="font-size:0.7rem; padding:0.2rem 0.5rem;">
-                <span>Theme</span>
-              </button>
             </div>
           </div>
           <div class="cr-reading-text" id="ch-panel-text" style="white-space:pre-wrap; margin:0;">
@@ -111,7 +111,7 @@
           </p>
 
           <div style="margin-top:var(--cr-space-6, 1.5rem); background:var(--cr-bg-surface); padding:var(--cr-space-4, 1rem); border:1px solid var(--cr-border-subtle); border-radius:2px;">
-            <span class="cr-section-header__label" style="display:block; margin-bottom:0.25rem;">SECTION 10 &bull; CORE INSIGHTS</span>
+            <span class="cr-section-header__label" style="display:block; margin-bottom:0.25rem;">CORE INSIGHTS</span>
             <h3 class="cr-h3" style="margin-top:0; margin-bottom:var(--cr-space-3, 0.75rem);">Key Philosophical Ideas</h3>
             <ul id="ch-key-ideas" style="list-style:disc; padding-left:1.5rem; color:var(--cr-text-secondary); font-family:var(--cr-font-sans); line-height:1.75; font-size:var(--cr-text-sm); margin:0;"></ul>
           </div>
@@ -177,7 +177,7 @@
     </div>
 
     <!-- MOBILE STICKY BOTTOM ACTION BAR -->
-    <div id="mobile-action-bar" class="cr-mobile-action-bar" style="display:none;">
+    <div id="mobile-action-bar" class="cr-mobile-action-bar">
       <button type="button" class="btn btn--sm" id="mobile-complete-btn" style="flex:1;">
         <span>Mark Complete</span>
       </button>
@@ -224,7 +224,7 @@
       if (content.locked) {
         document.getElementById('locked-chapter-view').style.display = 'block';
         document.getElementById('unlocked-chapter-view').style.display = 'none';
-        document.getElementById('mobile-action-bar').style.display = 'none';
+        document.getElementById('mobile-action-bar').classList.remove('is-unlocked');
 
         document.getElementById('locked-title').textContent = 'Chapter ' + content.number + ' \u2014 Discussion Locked';
         document.getElementById('locked-book-subtitle').textContent = book.title + ' \u2022 by ' + book.author;
@@ -236,7 +236,7 @@
       // Chapter is unlocked
       document.getElementById('locked-chapter-view').style.display = 'none';
       document.getElementById('unlocked-chapter-view').style.display = 'grid';
-      document.getElementById('mobile-action-bar').style.display = 'flex';
+      document.getElementById('mobile-action-bar').classList.add('is-unlocked');
 
       // Title & Breadcrumbs
       document.title = 'Ch. ' + content.number + ': ' + content.title + ' | ' + book.title;
@@ -247,18 +247,38 @@
       document.getElementById('ch-title').textContent = 'Chapter ' + content.number + ' \u2022 ' + book.title;
       document.getElementById('ch-time').textContent = content.readingTime;
 
-      // Labelled Chapter Summary (Section 10 of Spec)
+      // Labelled Chapter Summary & Prose Slot (with honest Coming Soon fallback)
+      var isPlaceholderSummary = !content.summary || content.summary === 'Editorial chapter summary in curation.';
+      var isPlaceholderProse = !content.readingPanelText || content.readingPanelText === 'Full chapter text reading slot.';
+      var cleanedIdeas = (content.keyIdeas || []).filter(function (idea) {
+        return idea !== 'Key themes and reflections for this section.';
+      });
+
       document.getElementById('ch-summary-heading').textContent = 'Chapter ' + content.number + ' Summary';
-      document.getElementById('ch-summary').textContent = content.summary || 'Summary unavailable.';
+      document.getElementById('ch-summary').textContent = isPlaceholderSummary
+        ? 'Our editorial summary for Chapter ' + content.number + ' is scheduled for publication soon.'
+        : content.summary;
 
       // Key ideas
       var keyIdeasEl = document.getElementById('ch-key-ideas');
-      keyIdeasEl.innerHTML = (content.keyIdeas || []).map(function (idea) {
+      keyIdeasEl.innerHTML = (cleanedIdeas.length
+        ? cleanedIdeas
+        : ['Curated key insights for this chapter are coming soon.']
+      ).map(function (idea) {
         return '<li>' + CRComponents.escapeHTML(idea) + '</li>';
       }).join('');
 
       // Prose text slot
-      document.getElementById('ch-panel-text').textContent = content.readingPanelText || 'No reading excerpt provided for this chapter.';
+      var panelEl = document.getElementById('ch-panel-text');
+      if (isPlaceholderProse) {
+        panelEl.innerHTML =
+          '<div style="padding:1.25rem; border:1px dashed var(--cr-border-subtle); border-radius:2px; text-align:center;">' +
+            '<span class="cr-chip" style="margin-bottom:0.5rem; display:inline-block;">Coming Soon</span>' +
+            '<p style="margin:0.25rem 0 0 0; color:var(--cr-text-secondary); font-size:var(--cr-text-sm);">The curated reading text for Chapter ' + content.number + ' of <em>' + CRComponents.escapeHTML(book.title) + '</em> is being prepared (scheduled for January 2027). You can still share early reflections in the discussion panel.</p>' +
+          '</div>';
+      } else {
+        panelEl.textContent = content.readingPanelText;
+      }
 
       // Discussion prompt
       if (content.discussionPrompt) {
@@ -277,8 +297,9 @@
         var itemClass = isCurrent ? 'cr-chapter-nav__item is-active' : 'cr-chapter-nav__item';
         if (!isUnlocked) itemClass += ' is-locked';
 
+        var lockAttr = !isUnlocked ? ' title="Complete previous chapters to unlock"' : '';
         navChapters.push('<li class="' + itemClass + '">' +
-          '<a href="chapter.html?book=' + book.id + '&chapter=' + i + '">' +
+          '<a href="chapter.html?book=' + book.id + '&chapter=' + i + '"' + lockAttr + '>' +
             statusIcon + 'Ch. ' + i +
           '</a>' +
         '</li>');

@@ -31,7 +31,10 @@
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <div class="navbar__logo">
-        <a href="index.html"><img src="assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img"></a>
+        <a href="index.html">
+          <img src="assets/images/room-icon.png" alt="" class="navbar__logo-img">
+          <span class="navbar__logo-text">The Nebula House</span>
+        </a>
       </div>
 
       <div class="navbar__links">
@@ -39,7 +42,7 @@
         <a href="about.html" class="navbar__link">About</a>
         <div class="navbar__dropdown">
           <span class="navbar__link navbar__dropdown-trigger">
-            My Rooms
+            The Rooms
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
@@ -118,28 +121,23 @@
       <div class="nh-section-head reveal">
         <p class="nh-eyebrow">The House</p>
         <h2 class="nh-heading">Welcome to Our House</h2>
-        <p class="nh-intro">The Nebula House is more than a website—it's a conceptual home where each room represents a unique space for exploration, learning, and connection.</p>
-      </div>
-      <div class="nh-glass-card nh-glass-card--center reveal">
-        <p class="nh-glass-card__copy">
-          We celebrate diverse voices and perspectives through literature, philosophy, and creative expression.
-        </p>
+        <p class="nh-intro">The Nebula House is a conceptual literary home where each room is a dedicated space for slow reading, sharp essays, disciplined craft, and celebrating diverse voices.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== EXPLORE MY ROOMS ===== -->
+  <!-- ===== EXPLORE THE HOUSE ===== -->
   <section class="section section--surface" id="rooms">
     <div class="container">
       <div class="nh-section-head reveal">
         <p class="nh-eyebrow">Enter a Room</p>
-        <h2 class="nh-heading">Explore My Rooms</h2>
+        <h2 class="nh-heading">Explore the House</h2>
         <p class="nh-intro">Five distinct spaces designed for slow reading, sharp essays, disciplined craft, and philosophical inquiry.</p>
       </div>
 
       <div class="rooms-grid stagger-children">
 
-        <a href="chapter-room/index.html" class="room-card reveal" id="room-chapter">
+        <a href="chapter-room/index.html" class="room-card room-card--featured reveal" id="room-chapter">
           <span class="room-card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -147,7 +145,7 @@
             </svg>
           </span>
           <h3 class="room-card__title">The Chapter Room</h3>
-          <p class="room-card__desc">A book club for curated reads, spoiler-aware discussions, and literary exploration.</p>
+          <p class="room-card__desc">A book club for curated reads, spoiler-aware discussions, and literary exploration. Currently reading: <em>Notes from Underground</em>.</p>
           <span class="room-card__cta">Enter Room <span class="arrow" aria-hidden="true">→</span></span>
         </a>
 
@@ -229,7 +227,9 @@
               <div class="book-3d__pages"></div>
             </div>
           </div>
-          <span class="book-3d__hint">Hover or tap cover</span>
+          <button type="button" class="nh-btn nh-btn--ghost" style="margin-top:0.85rem; width:100%; justify-content:center; font-size:0.82rem; padding:0.55rem 1rem;" onclick="this.previousElementSibling.querySelector('.book-3d').classList.toggle('is-open')">
+            <span>Peek Inside Cover</span>
+          </button>
         </div>
 
         <div class="featured-book__info">
@@ -262,8 +262,10 @@
             <input type="text" class="newsletter__input" name="firstName" placeholder="First Name" required>
             <input type="text" class="newsletter__input" name="lastName" placeholder="Last Name" required>
           </div>
-          <input type="email" class="newsletter__input" name="email" placeholder="Enter your email" required>
-          <button type="submit" class="newsletter__submit">Subscribe</button>
+          <div class="newsletter__submit-row">
+            <input type="email" class="newsletter__input" name="email" placeholder="Enter your email" required>
+            <button type="submit" class="newsletter__submit">Subscribe</button>
+          </div>
         </form>
         <p class="newsletter__success">Thank you for joining! We'll be in touch.</p>
       </div>

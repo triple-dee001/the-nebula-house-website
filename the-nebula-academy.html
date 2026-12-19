@@ -16,20 +16,21 @@
   <title>The Nebula Academy | The Nebula House</title>
   <meta name="description" content="Discover The Nebula Academy - a space for philosophical and intellectual learning through curated courses and terms.">
   <link rel="stylesheet" href="css/styles.css?v=20260819">
+  <link rel="stylesheet" href="css/design-system.css?v=20261210.1">
 </head>
 <body>
 
   <!-- ===== NAVIGATION ===== -->
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
-      <div class="navbar__logo"><a href="index.html"><img src="assets/images/room-icon.png" alt="The Nebula House" class="navbar__logo-img"></a></div>
+      <div class="navbar__logo"><a href="index.html"><img src="assets/images/room-icon.png" alt="" class="navbar__logo-img"><span class="navbar__logo-text">The Nebula House</span></a></div>
       <div class="navbar__links">
         <a href="index.html" class="navbar__link">Home</a>
         <a href="about.html" class="navbar__link">About</a>
         <div class="navbar__dropdown">
-          <span class="navbar__link navbar__dropdown-trigger">My Rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+          <span class="navbar__link navbar__dropdown-trigger">The Rooms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
           <div class="navbar__dropdown-menu">
-            <a href="the-chapter-room.html" class="navbar__dropdown-item">The Chapter Room</a>
+            <a href="chapter-room/index.html" class="navbar__dropdown-item">The Chapter Room</a>
             
             <a href="the-writers-room.html" class="navbar__dropdown-item">The Writer's Room</a>
             <a href="the-publishing-room.html" class="navbar__dropdown-item">The Publishing Room</a>
@@ -50,7 +51,7 @@
     <a href="index.html" class="mobile-menu__link">Home</a>
     <a href="about.html" class="mobile-menu__link">About</a>
     <div class="mobile-menu__divider"></div>
-    <a href="the-chapter-room.html" class="mobile-menu__link">The Chapter Room</a>
+    <a href="chapter-room/index.html" class="mobile-menu__link">The Chapter Room</a>
     
     <a href="the-writers-room.html" class="mobile-menu__link">The Writer's Room</a>
     <a href="the-publishing-room.html" class="mobile-menu__link">The Publishing Room</a>
@@ -100,7 +101,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-top: 3rem;">
         
         <!-- Term I Card -->
-        <div class="term-card reveal" style="display: flex; flex-direction: column; height: 100%;">
+        <div class="term-card nh-glass-card reveal" style="display: flex; flex-direction: column; height: 100%;">
           <p class="term-card__label">Term I</p>
           <h3 class="term-card__title">Pain, Meaning, and The Human Condition</h3>
           <p class="term-card__desc" style="flex: 1; margin-bottom: 1.5rem;">Term I of The Nebula Academy is an initiation into seriousness. It does not offer self-improvement or optimism. It teaches attention. Across three modules, participants are invited to confront pain, darkness, and inner conflict — not as problems to be solved, but as realities that reveal what is most true about being human.</p>
@@ -116,14 +117,14 @@
             </div>
           </div>
 
-          <a href="the-nebula-academy/term-1/index.html" class="btn" style="align-self: flex-start;">
+          <a href="the-nebula-academy/term-1/index.html" class="nh-btn nh-btn--primary" style="align-self: flex-start;">
             <span>View Curriculum</span>
             <span class="arrow">→</span>
           </a>
         </div>
 
         <!-- Term II Card -->
-        <div class="term-card reveal" style="display: flex; flex-direction: column; height: 100%;">
+        <div class="term-card nh-glass-card reveal" style="display: flex; flex-direction: column; height: 100%;">
           <p class="term-card__label">Term II</p>
           <h3 class="term-card__title">Morality, Evil & the Shadow Self</h3>
           <p class="term-card__desc" style="flex: 1; margin-bottom: 1.5rem;">Term II of The Nebula Academy is a structural descent into the moral coordinates of the soul. Over three core modules, students confront situational pressure, explore the nature of ethical responsibility, and face the shadows we keep hidden.</p>
@@ -139,7 +140,7 @@
             </div>
           </div>
 
-          <a href="the-nebula-academy/term-2/index.html" class="btn" style="align-self: flex-start;">
+          <a href="the-nebula-academy/term-2/index.html" class="nh-btn nh-btn--primary" style="align-self: flex-start;">
             <span>View Curriculum</span>
             <span class="arrow">→</span>
           </a>
@@ -179,7 +180,7 @@
         </div>
         <div class="footer__rooms">
           <h4 class="footer__heading">Rooms</h4>
-          <a href="the-chapter-room.html" class="footer__link">The Chapter Room</a>
+          <a href="chapter-room/index.html" class="footer__link">The Chapter Room</a>
           <a href="the-writers-room.html" class="footer__link">The Writer's Room</a>
           <a href="the-nebula-academy.html" class="footer__link">The Nebula Academy</a>
           <a href="the-publishing-room.html" class="footer__link">The Publishing Room</a>
@@ -206,6 +207,7 @@
   <script src="js/auth.js?v=20260819"></script>
   <script src="js/components.js"></script>
   <script src="js/main.js?v=20260819"></script>
+  <script src="js/motion.js?v=20261210.1"></script>
   <script src="js/pages.js"></script>
 </body>
 </html>
