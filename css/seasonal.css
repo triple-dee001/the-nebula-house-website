@@ -1,0 +1,188 @@
+/* ==========================================================================
+   THE NEBULA HOUSE — Seasonal Winter & New Year 2027 Layer
+   Matches the monochrome black/white + warm-white luminescence design system.
+   ========================================================================== */
+
+/* --- 1. Full-Viewport Snow & Midnight Fireworks Canvas --- */
+.nh-seasonal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* --- 2. New Year 2027 Top Banner (integrates with --nh-nav-top) --- */
+.nh-ny-banner {
+  position: relative;
+  z-index: 1002;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 6, 8, 0.96) 0%,
+    rgba(22, 22, 28, 0.96) 50%,
+    rgba(6, 6, 8, 0.96) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--nh-text-100, #ffffff);
+  font-family: var(--nh-font-display, 'Cormorant Garamond', Georgia, serif);
+  padding: 0.55rem 1rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.nh-ny-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 100% at 50% 0%,
+    rgba(240, 235, 224, 0.12),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.nh-ny-banner__inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.06rem);
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.nh-ny-banner__star {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(246, 236, 212, 0.92);
+  filter: drop-shadow(0 0 6px rgba(246, 236, 212, 0.45));
+  animation: nh-twinkle 3.2s ease-in-out infinite;
+}
+
+.nh-ny-banner__label {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+}
+
+.nh-ny-banner__label strong {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.nh-ny-banner__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.12rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(246, 236, 212, 0.98);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 14px rgba(240, 235, 224, 0.08);
+}
+
+.nh-ny-banner--celebrate {
+  border-bottom-color: rgba(246, 236, 212, 0.32);
+}
+
+.nh-ny-banner--celebrate .nh-ny-banner__countdown {
+  border-color: rgba(246, 236, 212, 0.38);
+  background: rgba(246, 236, 212, 0.1);
+}
+
+/* --- 3. Minimalist Reindeer & Sleigh Silhouette --- */
+.nh-sleigh-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 220px;
+  pointer-events: none;
+  z-index: 9997;
+  overflow: hidden;
+}
+
+.nh-sleigh {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  width: clamp(210px, 24vw, 310px);
+  height: auto;
+  color: rgba(248, 245, 238, 0.85);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.32))
+    drop-shadow(0 0 22px rgba(240, 235, 224, 0.16));
+  opacity: 0;
+  transform: translate3d(-340px, 0, 0);
+  will-change: transform, opacity;
+}
+
+.nh-sleigh--flying {
+  animation: nh-sleigh-flight 15s cubic-bezier(0.32, 0.04, 0.68, 0.96) forwards;
+}
+
+@keyframes nh-sleigh-flight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-340px, 22px, 0) rotate(-3deg) scale(0.94);
+  }
+  8% {
+    opacity: 0.88;
+  }
+  30% {
+    transform: translate3d(28vw, -8px, 0) rotate(-1.5deg) scale(1);
+  }
+  55% {
+    transform: translate3d(58vw, 6px, 0) rotate(1deg) scale(0.98);
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 340px), -24px, 0) rotate(-2deg) scale(0.9);
+  }
+}
+
+@keyframes nh-twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* --- 4. Reduced Motion Support --- */
+@media (prefers-reduced-motion: reduce) {
+  .nh-ny-banner__star {
+    animation: none;
+  }
+  .nh-sleigh-layer {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .nh-ny-banner {
+    padding: 0.45rem 0.75rem;
+  }
+  .nh-sleigh {
+    top: 68px;
+  }
+}
